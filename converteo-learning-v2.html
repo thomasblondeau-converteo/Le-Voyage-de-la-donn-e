@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Voyage de la Donnée — Converteo Tech Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#2D2B6B; --navy-dk:#1E1C52; --navy-xdk:#16143E;
+  --purple:#3D3B8E; --purple-dk:#2A285F;
+  --teal:#00B2B2; --teal-lt:#E0F5F5; --teal-dk:#008A8A;
+  --white:#FFFFFF; --gray-bg:#F0F2F8; --gray-lt:#F3F4F6;
+  --gray-bdr:#E5E7EB; --gray:#6B7280; --gray-dk:#374151; --text:#1F2937;
+  --green:#10B981; --green-lt:#D1FAE5;
+  --gold:#F59E0B; --gold-lt:#FEF3C7;
+  --red:#EF4444; --red-lt:#FEE2E2;
+  --violet:#7C3AED; --violet-lt:#EDE9FE;
+  --font-head:'Space Grotesk','Inter',sans-serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-mono:'DM Mono','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--gray-bg);color:var(--text);font-size:14px;line-height:1.6;}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
+
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--teal);z-index:200;transition:width .15s ease;box-shadow:0 0 8px rgba(0,178,178,.5);}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy-dk);border-bottom:2px solid var(--teal);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+.nav-logo-mark{width:32px;height:32px;border-radius:8px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:14px;color:var(--navy-dk);}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:15px;color:#fff;}
+.nav-logo-text span{color:var(--teal);}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;}
+.nav-link{font-family:var(--font-body);font-size:12px;font-weight:600;color:#8B8ECA;text-decoration:none;padding:6px 10px;border-radius:5px;transition:all .2s;white-space:nowrap;}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.06);}
+.nav-link.active{color:var(--teal);background:rgba(0,178,178,.1);}
+.nav-link.cta{background:var(--teal);color:var(--navy-dk);font-weight:700;border-radius:6px;padding:6px 14px;}
+.nav-link.cta:hover{background:#00CECE;color:var(--navy-dk);}
+.nav-meta{font-family:var(--font-mono);font-size:11px;color:#8B8ECA;flex-shrink:0;display:flex;align-items:center;gap:8px;}
+.nav-meta-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse-dot 2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+@keyframes blink{50%{opacity:0;}}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,var(--navy-xdk) 0%,var(--purple-dk) 60%,#2A1F6B 100%);position:relative;overflow:hidden;padding-top:56px;}
+#hero::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;background:var(--purple);border-radius:50%;opacity:.2;}
+#hero::after{content:'';position:absolute;left:-40px;bottom:-60px;width:200px;height:200px;background:var(--teal);border-radius:50%;opacity:.07;}
+.hero-teal-bar{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal);}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 32px;position:relative;z-index:1;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,178,178,.12);border:1.5px solid rgba(0,178,178,.3);border-radius:6px;padding:6px 14px;font-family:var(--font-body);font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;}
+.hero-title{font-family:var(--font-head);font-size:clamp(32px,4vw,54px);font-weight:800;color:#fff;line-height:1.08;margin-bottom:20px;}
+.hero-title span{color:var(--teal);}
+.hero-sub{font-size:16px;color:#8B8ECA;line-height:1.75;max-width:480px;margin-bottom:36px;font-style:italic;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;}
+.hero-chip{background:var(--purple);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;gap:5px;}
+.hero-chip .val{color:var(--teal);font-size:13px;}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--navy-dk);font-family:var(--font-body);font-size:15px;font-weight:700;padding:14px 36px;border-radius:10px;border:none;cursor:pointer;transition:all .2s;letter-spacing:.3px;text-decoration:none;}
+.hero-cta:hover{background:#00CECE;transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,178,178,.4);}
+.hero-terminal{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;}
+.terminal-bar{background:rgba(0,0,0,.3);padding:10px 16px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.06);}
+.tdot{width:11px;height:11px;border-radius:50%;}
+.tdot-r{background:#FF5F57;}.tdot-y{background:#FEBC2E;}.tdot-g{background:#28C840;}
+.tfile{font-family:var(--font-mono);font-size:11px;color:#8B8ECA;margin-left:8px;}
+.terminal-body{padding:20px;font-family:var(--font-mono);font-size:12px;line-height:1.8;}
+.tp{color:var(--teal);}.th{color:#6EE7B7;}.ts{color:#8B8ECA;}.tok{color:var(--green);}
+.tcur{display:inline-block;width:8px;height:14px;background:var(--teal);vertical-align:middle;animation:blink 1s step-end infinite;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.hero-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px;text-align:center;}
+.hero-stat .n{font-family:var(--font-head);font-size:26px;font-weight:900;color:var(--teal);}
+.hero-stat .l{font-size:10px;color:#8B8ECA;letter-spacing:.5px;margin-top:2px;}
+
+/* SECTIONS */
+.section{padding:80px 0;position:relative;}
+.section-inner{max-width:1100px;margin:0 auto;padding:0 32px;}
+.section-eyebrow{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:3px;text-transform:uppercase;font-family:var(--font-body);margin-bottom:12px;}
+.section-title{font-family:var(--font-head);font-size:clamp(26px,3vw,38px);font-weight:800;color:var(--navy-dk);margin-bottom:12px;line-height:1.15;}
+.section-title span{color:var(--teal);}
+.section-sub{font-size:15px;color:var(--gray);max-width:580px;line-height:1.7;margin-bottom:48px;}
+.section-dark{background:linear-gradient(135deg,var(--navy-dk) 0%,var(--purple-dk) 100%);}
+.section-dark .section-eyebrow{color:var(--teal);}
+.section-dark .section-title{color:#fff;}
+.section-dark .section-title span{color:var(--teal);}
+.section-dark .section-sub{color:#8B8ECA;}
+.section-navy-soft{background:#EEEEF8;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gray-bdr),transparent);}
+
+/* CARDS */
+.card{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:12px;padding:24px;transition:all .2s;}
+.card:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(0,178,178,.12);transform:translateY(-2px);}
+.card-dark{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;padding:24px;transition:all .2s;}
+.card-dark:hover{border-color:var(--teal);background:rgba(0,178,178,.08);transform:translateY(-2px);}
+.callout{border-left:4px solid var(--teal);background:var(--teal-lt);border-radius:0 10px 10px 0;padding:16px 20px;}
+.callout-label{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.callout-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.callout p{font-size:13px;color:var(--gray-dk);line-height:1.65;}
+.callout-danger{border-left-color:var(--red);background:var(--red-lt);}
+.callout-danger .callout-label{color:var(--red);}
+.callout-danger .callout-title{color:#991B1B;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-family:var(--font-body);}
+.badge-teal{background:var(--teal-lt);color:var(--teal-dk);border:1px solid rgba(0,178,178,.3);}
+.badge-navy{background:var(--navy);color:#fff;}
+.badge-purple{background:var(--violet-lt);color:var(--violet);border:1px solid rgba(124,58,237,.2);}
+.badge-green{background:var(--green-lt);color:#065F46;border:1px solid rgba(16,185,129,.3);}
+.badge-gold{background:var(--gold-lt);color:#92400E;border:1px solid rgba(245,158,11,.3);}
+.badge-red{background:var(--red-lt);color:#991B1B;border:1px solid rgba(239,68,68,.3);}
+.badge-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.15);}
+
+/* CODE */
+.code-block{background:#0D0F1A;border:1.5px solid rgba(255,255,255,.08);border-radius:10px;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.75;overflow-x:auto;}
+.code-block .kw{color:var(--teal);}.code-block .str{color:#6EE7B7;}.code-block .cmt{color:#4B5563;}.code-block .num{color:var(--gold);}
+
+/* DATA TYPE TABS */
+.data-type-tabs{display:flex;gap:8px;margin-bottom:0;}
+.dt-tab{padding:8px 16px;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;border:1.5px solid var(--gray-bdr);border-bottom:none;background:var(--gray-lt);color:var(--gray);font-family:var(--font-body);}
+.dt-tab.active{background:#fff;color:var(--navy);border-color:var(--teal);border-bottom:2px solid #fff;margin-bottom:-1px;}
+.dt-panel{display:none;background:#fff;border:1.5px solid var(--teal);border-radius:0 12px 12px 12px;padding:24px;}
+.dt-panel.active{display:block;}
+
+/* LIFECYCLE */
+.lifecycle-grid{display:grid;grid-template-columns:repeat(5,1fr);position:relative;gap:0;}
+.lifecycle-grid::before{content:'';position:absolute;top:27px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--teal),var(--purple));z-index:0;}
+.lc-step{text-align:center;position:relative;z-index:1;cursor:default;padding:0 8px;}
+.lc-icon{width:54px;height:54px;border-radius:50%;background:#fff;border:2.5px solid var(--gray-bdr);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 12px;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.lc-step:hover .lc-icon{border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,178,178,.12),0 4px 16px rgba(0,178,178,.2);transform:translateY(-3px);}
+.lc-label{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.lc-sub{font-size:11px;color:var(--gray);line-height:1.4;}
+
+/* STORAGE */
+.storage-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.storage-card{background:#fff;border:2px solid var(--gray-bdr);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s;}
+.storage-card:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,178,178,.15);}
+.storage-card.selected{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,178,178,.15);}
+.sc-head{background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));padding:20px;text-align:center;}
+.sc-head .icon{font-size:32px;margin-bottom:10px;}
+.sc-head .title{font-family:var(--font-head);font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+.sc-head .sub{font-size:11px;color:#8B8ECA;font-style:italic;}
+.sc-body{padding:18px;}
+.sc-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--gray-dk);margin-bottom:8px;}
+.sc-row .dot{color:var(--teal);font-size:16px;line-height:1;flex-shrink:0;}
+.sc-tools{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;border-top:1px solid var(--gray-bdr);background:var(--gray-lt);}
+
+/* API */
+.api-flow{display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;align-items:center;gap:8px;}
+.api-node{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:12px;padding:20px 16px;text-align:center;transition:all .2s;}
+.api-node:hover{border-color:var(--teal);}
+.api-node .icon{font-size:28px;margin-bottom:8px;}
+.api-node .title{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.api-node .sub{font-size:11px;color:var(--gray);}
+.api-node.highlight{border-color:var(--teal);background:var(--teal-lt);}
+.api-arrow{text-align:center;}
+.api-arrow .method{font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px;}
+.get-m{background:var(--green-lt);color:#065F46;}.post-m{background:var(--gold-lt);color:#92400E;}
+.api-arrow .arrow{font-size:18px;color:var(--gray);display:block;}
+.method-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.method-card{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:12px;padding:20px;transition:all .2s;}
+.method-card:hover{border-color:var(--teal);}
+.method-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.method-tag{font-family:var(--font-mono);font-size:13px;font-weight:700;padding:4px 12px;border-radius:6px;}
+.method-tag.get{background:var(--green-lt);color:#065F46;}.method-tag.post{background:var(--gold-lt);color:#92400E;}
+.method-name{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--navy);}
+
+/* ETL */
+.etl-grid{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch;gap:8px;}
+.etl-stage{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:12px;padding:20px;transition:all .2s;}
+.etl-stage:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(0,178,178,.1);}
+.etl-letter{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:18px;margin-bottom:12px;}
+.etl-letter.e{background:var(--teal-lt);color:var(--teal-dk);}.etl-letter.t{background:var(--gold-lt);color:#92400E;}.etl-letter.l{background:var(--green-lt);color:#065F46;}
+.etl-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.etl-sub{font-size:12px;color:var(--gray);margin-bottom:12px;line-height:1.55;}
+.etl-arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:22px;font-weight:700;}
+.etl-list{display:flex;flex-direction:column;gap:6px;}
+.etl-item{font-size:12px;color:var(--gray-dk);display:flex;align-items:center;gap:6px;}
+.etl-item::before{content:'●';color:var(--teal);font-size:8px;}
+
+/* AI CARDS */
+.ai-card{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:12px;padding:20px;transition:all .2s;}
+.ai-card:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(0,178,178,.1);transform:translateY(-2px);}
+.ai-card .icon{font-size:32px;margin-bottom:12px;}
+.ai-card .title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.ai-card .body{font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:12px;}
+.ai-card .example{font-size:11px;padding:8px 12px;background:var(--teal-lt);border-radius:6px;color:var(--teal-dk);font-weight:500;}
+
+/* LEGO / AGENTS */
+.lego-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.lego-card{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all .25s;}
+.lego-card:hover{border-color:var(--teal);background:rgba(0,178,178,.1);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.3);}
+.lego-card .l-icon{font-size:36px;margin-bottom:14px;}
+.lego-card .l-badge{margin-bottom:10px;}
+.lego-card .l-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;}
+.lego-card .l-body{font-size:12px;color:#8B8ECA;line-height:1.6;margin-bottom:10px;}
+.lego-card .l-tools{font-size:11px;color:#6B6EA8;font-style:italic;}
+.agent-steps{display:flex;flex-direction:column;gap:10px;}
+.agent-step{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:all .2s;}
+.agent-step:hover{background:rgba(0,178,178,.07);border-color:rgba(0,178,178,.2);}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--navy-dk);font-family:var(--font-mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-title{font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;}
+.step-body{font-size:12px;color:#8B8ECA;line-height:1.5;}
+
+/* RAG */
+.rag-steps{display:flex;flex-direction:column;gap:8px;}
+.rag-step{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid var(--gray-bdr);border-radius:10px;padding:14px 16px;transition:all .2s;}
+.rag-step:hover{border-color:var(--teal);}
+.rag-num{width:26px;height:26px;border-radius:50%;background:var(--navy-dk);color:var(--teal);font-family:var(--font-mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.rag-title{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px;}
+.rag-body{font-size:12px;color:var(--gray);}
+.mcp-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+.mcp-tool{background:var(--gray-lt);border:1.5px solid var(--gray-bdr);border-radius:8px;padding:12px;text-align:center;transition:all .2s;cursor:default;}
+.mcp-tool:hover{border-color:var(--teal);background:var(--teal-lt);}
+.mcp-tool .mico{font-size:22px;margin-bottom:4px;}
+.mcp-tool .mname{font-size:11px;font-weight:600;color:var(--navy);}
+
+/* BUSINESS */
+.use-cases{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.use-case{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:14px;overflow:hidden;transition:all .2s;}
+.use-case:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,178,178,.12);}
+.uc-head{background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));padding:16px 20px;}
+.uc-icon{font-size:24px;margin-bottom:6px;}
+.uc-badge{margin-bottom:6px;}
+.uc-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:#fff;}
+.uc-body{padding:16px 20px;font-size:12px;color:var(--gray-dk);line-height:1.65;}
+.uc-stack{padding:10px 20px;background:var(--gray-lt);border-top:1px solid var(--gray-bdr);font-size:11px;color:var(--gray);font-style:italic;}
+.posture-grid{display:grid;grid-template-columns:1fr 1fr;}
+.posture-col{padding:28px;}
+.posture-col:first-child{border-right:1px solid var(--gray-bdr);}
+.posture-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;font-family:var(--font-body);}
+.posture-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:8px;margin-bottom:8px;font-size:13px;line-height:1.5;}
+.posture-item .pi{flex-shrink:0;font-size:16px;}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.takeaway{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:14px;padding:24px;text-align:center;transition:all .2s;}
+.takeaway:hover{border-color:var(--teal);}
+.tk-num{font-family:var(--font-head);font-size:42px;font-weight:900;color:var(--teal);line-height:1;margin-bottom:12px;}
+.tk-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.tk-body{font-size:12px;color:var(--gray);line-height:1.65;}
+
+/* QUIZ */
+.quiz-wrap{max-width:720px;margin:0 auto;}
+.quiz-prog-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.quiz-prog-label{font-family:var(--font-mono);font-size:11px;color:#8B8ECA;white-space:nowrap;}
+.quiz-prog-bar{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease;}
+.quiz-score-live{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--green);white-space:nowrap;}
+.quiz-card{background:#fff;border:1.5px solid var(--gray-bdr);border-radius:14px;padding:28px;}
+.quiz-q-label{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.quiz-q-text{font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:24px;line-height:1.4;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;}
+.quiz-opt{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--gray-lt);border:1.5px solid var(--gray-bdr);border-radius:10px;cursor:pointer;transition:all .2s;font-size:14px;color:var(--text);}
+.quiz-opt:hover:not(.disabled){border-color:var(--teal);background:var(--teal-lt);}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-lt);}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-lt);}
+.quiz-opt.disabled{pointer-events:none;}
+.quiz-opt-letter{width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--gray-bdr);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--navy);flex-shrink:0;transition:all .2s;}
+.quiz-opt.correct .quiz-opt-letter{background:var(--green);border-color:var(--green);color:#fff;}
+.quiz-opt.wrong .quiz-opt-letter{background:var(--red);border-color:var(--red);color:#fff;}
+.quiz-explanation{display:none;margin-top:16px;padding:14px 18px;background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;}
+.quiz-explanation .ql{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.quiz-explanation p{font-size:13px;color:var(--gray-dk);line-height:1.65;}
+.quiz-nav{display:flex;justify-content:flex-end;margin-top:16px;}
+.quiz-next-btn{background:var(--teal);color:var(--navy-dk);font-family:var(--font-body);font-size:14px;font-weight:700;padding:12px 28px;border:none;border-radius:9px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.quiz-next-btn:hover:not(:disabled){background:#00CECE;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,178,178,.3);}
+.quiz-next-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.score-card{background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));border-radius:16px;padding:48px;text-align:center;display:none;border:2px solid var(--teal);box-shadow:0 0 0 6px rgba(0,178,178,.1);}
+.score-emoji{font-size:56px;margin-bottom:16px;}
+.score-number{font-family:var(--font-head);font-size:54px;font-weight:900;color:var(--teal);line-height:1;margin-bottom:10px;}
+.score-label{font-size:16px;color:#8B8ECA;margin-bottom:28px;max-width:400px;margin-left:auto;margin-right:auto;}
+.score-retry{background:var(--teal);color:var(--navy-dk);font-family:var(--font-body);font-size:14px;font-weight:700;padding:12px 32px;border:none;border-radius:9px;cursor:pointer;transition:all .2s;}
+.score-retry:hover{background:#00CECE;transform:translateY(-2px);}
+
+/* FOOTER */
+.footer-bar{background:var(--navy-dk);border-top:3px solid var(--teal);padding:20px 32px;text-align:center;color:#6B6EA8;font-size:11px;font-family:var(--font-body);letter-spacing:.5px;}
+.footer-bar strong{color:var(--teal);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rv1{transition-delay:.08s;}.rv2{transition-delay:.16s;}.rv3{transition-delay:.24s;}.rv4{transition-delay:.32s;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--gray-lt);}
+::-webkit-scrollbar-thumb{background:var(--navy);border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--purple);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-terminal,.hero-stats{display:none;}
+  .lifecycle-grid{grid-template-columns:1fr 1fr;gap:16px;}
+  .lifecycle-grid::before{display:none;}
+  .storage-cards,.lego-grid,.use-cases,.takeaways,.method-cards{grid-template-columns:1fr;}
+  .etl-grid{grid-template-columns:1fr;}
+  .etl-arrow{transform:rotate(90deg);}
+  .posture-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .api-flow{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:0%"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <div class="nav-logo-mark">C</div>
+      <span class="nav-logo-text">Converteo <span>Tech Academy</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#data">La Donnée</a>
+      <a class="nav-link" href="#storage">Stockage</a>
+      <a class="nav-link" href="#api">APIs</a>
+      <a class="nav-link" href="#etl">Pipeline ETL</a>
+      <a class="nav-link" href="#ai">IA</a>
+      <a class="nav-link" href="#agents">Agents</a>
+      <a class="nav-link" href="#rag">RAG & MCP</a>
+      <a class="nav-link" href="#business">Business</a>
+      <a class="nav-link cta" href="#quiz">Quiz ✦</a>
+    </div>
+    <div class="nav-meta">
+      <div class="nav-meta-dot"></div>
+      <span id="reading-pct">0%</span> lu
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-teal-bar"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span style="width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;animation:pulse-dot 2s infinite;"></span>Converteo · Tech Academy — Module 1</div>
+      <h1 class="hero-title">Le Voyage<br>de la <span>Donnée</span></h1>
+      <p class="hero-sub">De la collecte brute à l'intelligence artificielle agentique — comprendre l'écosystème tech sans jargon pour devenir un consultant tech-aware.</p>
+      <div class="hero-badges">
+        <span class="hero-chip">● <span class="val">5</span> Modules</span>
+        <span class="hero-chip">⏱ <span class="val">60 min</span></span>
+        <span class="hero-chip">✓ <span class="val">Certification</span></span>
+        <span class="hero-chip">👥 <span class="val">Tous niveaux</span></span>
+      </div>
+      <button class="hero-cta" onclick="document.getElementById('data').scrollIntoView({behavior:'smooth'})">Commencer le parcours →</button>
+    </div>
+    <div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <div class="tdot tdot-r"></div><div class="tdot tdot-y"></div><div class="tdot tdot-g"></div>
+          <span class="tfile">pipeline.log</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="tp">$</span> <span class="th">extract</span> <span class="ts">--source=CRM --format=json</span></div>
+          <div class="ts">✓ 48,291 records extraits (Salesforce)</div>
+          <div style="margin-top:6px;"><span class="tp">$</span> <span class="th">transform</span> <span class="ts">--clean --dedupe</span></div>
+          <div class="ts">⚡ Suppression de 1,204 doublons...</div>
+          <div class="ts">⚡ Normalisation des formats dates...</div>
+          <div style="margin-top:6px;"><span class="tp">$</span> <span class="th">load</span> <span class="ts">--target=snowflake</span></div>
+          <div class="tok">✓ Pipeline OK — 47,087 lignes chargées</div>
+          <div style="margin-top:8px;"><span class="tp">$</span> <span class="tcur"></span></div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n">90%</div><div class="l">infras cloud-first</div></div>
+        <div class="hero-stat"><div class="n">×10</div><div class="l">gain avec l'IA agentique</div></div>
+        <div class="hero-stat"><div class="n">5</div><div class="l">étapes cycle de vie</div></div>
+        <div class="hero-stat"><div class="n">∞</div><div class="l">possibilités</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 01 — LA DONNÉE -->
+<section id="data" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 01 — Fondations</div>
+      <h2 class="section-title">La Donnée : <span>le carburant de tout</span></h2>
+      <p class="section-sub">Avant de parler IA ou pipeline, comprendre ce qu'est vraiment une donnée — et pourquoi seule, elle ne vaut rien.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:36px;max-width:680px;">
+      <div class="callout">
+        <div class="callout-label">Problème Business</div>
+        <div class="callout-title">"Nos données clients existent depuis 5 ans — mais on ne sait toujours pas quel canal génère nos meilleurs clients."</div>
+        <p>La donnée brute ne vaut rien seule. Sa valeur naît de la <strong>chaîne complète</strong> : collecte → stockage → traitement → analyse → action.</p>
+      </div>
+    </div>
+    <div class="reveal rv2" style="margin-bottom:36px;">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">Les 3 types de données</h3>
+      <div class="data-type-tabs">
+        <div class="dt-tab active" onclick="selectTab('structured')">⊞ Structurée</div>
+        <div class="dt-tab" onclick="selectTab('semi')">⊟ Semi-structurée</div>
+        <div class="dt-tab" onclick="selectTab('unstructured')">⊘ Non structurée</div>
+      </div>
+      <div class="dt-panel active" id="tab-structured">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+          <div>
+            <span class="badge badge-teal" style="margin-bottom:10px;">Structurée</span>
+            <h4 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Format tabulaire, schéma fixe</h4>
+            <p style="font-size:13px;color:var(--gray);line-height:1.65;margin-bottom:12px;">Colonnes prédéfinies, types déclarés, requêtes SQL directes. Garanties d'intégrité strictes.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="badge badge-navy">Excel / CSV</span><span class="badge badge-navy">PostgreSQL</span><span class="badge badge-navy">Clics pub</span><span class="badge badge-navy">Transactions</span></div>
+          </div>
+          <div class="code-block"><div class="cmt"># Exemple SQL</div><br><div><span class="kw">SELECT</span> user_id, email, revenue</div><div><span class="kw">FROM</span> orders</div><div><span class="kw">WHERE</span> date > <span class="str">'2024-01-01'</span></div></div>
+        </div>
+      </div>
+      <div class="dt-panel" id="tab-semi">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:10px;">Semi-structurée</span>
+            <h4 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Format flexible mais organisé</h4>
+            <p style="font-size:13px;color:var(--gray);line-height:1.65;margin-bottom:12px;">Structure présente mais variable. Clé/valeur, hiérarchique. Idéal pour les échanges entre systèmes.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="badge badge-navy">JSON</span><span class="badge badge-navy">XML</span><span class="badge badge-navy">Emails</span><span class="badge badge-navy">Logs apps</span></div>
+          </div>
+          <div class="code-block"><div class="cmt"># Exemple JSON API</div><br><div>{</div><div>&nbsp;&nbsp;<span class="str">"user"</span>: <span class="str">"j.dupont"</span>,</div><div>&nbsp;&nbsp;<span class="str">"event"</span>: <span class="str">"add_to_cart"</span>,</div><div>&nbsp;&nbsp;<span class="str">"ts"</span>: <span class="num">1718208000</span></div><div>}</div></div>
+        </div>
+      </div>
+      <div class="dt-panel" id="tab-unstructured">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+          <div>
+            <span class="badge badge-red" style="margin-bottom:10px;">Non structurée</span>
+            <h4 style="font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">80 % des données mondiales</h4>
+            <p style="font-size:13px;color:var(--gray);line-height:1.65;margin-bottom:12px;">Aucun format imposé. Impossible à requêter en SQL. Nécessite l'IA pour être exploitée.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="badge badge-navy">Images</span><span class="badge badge-navy">Vidéos</span><span class="badge badge-navy">Avis clients</span><span class="badge badge-navy">Contrats PDF</span></div>
+          </div>
+          <div style="background:var(--gray-lt);border:1.5px solid var(--gray-bdr);border-radius:10px;padding:20px;">
+            <div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase;">Exemples terrain</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:12px;color:var(--gray-dk);background:#fff;padding:8px 12px;border-radius:6px;border:1px solid var(--gray-bdr);">🖼 Photos produits e-commerce (Fnac)</div>
+              <div style="font-size:12px;color:var(--gray-dk);background:#fff;padding:8px 12px;border-radius:6px;border:1px solid var(--gray-bdr);">💬 Verbatims avis clients (Trustpilot)</div>
+              <div style="font-size:12px;color:var(--gray-dk);background:#fff;padding:8px 12px;border-radius:6px;border:1px solid var(--gray-bdr);">🎙 Enregistrements appels support</div>
+              <div style="font-size:12px;color:var(--gray-dk);background:#fff;padding:8px 12px;border-radius:6px;border:1px solid var(--gray-bdr);">📄 Contrats et CGV en PDF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv3">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px;">Le cycle de vie de la donnée</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:28px;">Survolez chaque étape pour comprendre ce qui se passe.</p>
+      <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:16px;padding:32px;">
+        <div class="lifecycle-grid">
+          <div class="lc-step"><div class="lc-icon">📥</div><div class="lc-label">Collecte</div><div class="lc-sub">Formulaire, API, clic, capteur, IoT</div></div>
+          <div class="lc-step"><div class="lc-icon">🗄</div><div class="lc-label">Stockage</div><div class="lc-sub">Data Lake, Warehouse, BDD</div></div>
+          <div class="lc-step"><div class="lc-icon">⚙️</div><div class="lc-label">Traitement</div><div class="lc-sub">ETL, nettoyage, normalisation</div></div>
+          <div class="lc-step"><div class="lc-icon">📊</div><div class="lc-label">Analyse</div><div class="lc-sub">Dashboard, modèle ML, BI</div></div>
+          <div class="lc-step"><div class="lc-icon">🚀</div><div class="lc-label">Action</div><div class="lc-sub">Décision, automatisation, IA</div></div>
+        </div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--gray-bdr);display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="padding:14px 18px;background:var(--teal-lt);border:1px solid rgba(0,178,178,.2);border-radius:10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--teal-dk);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Batch Processing</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Traitement différé par lots</div>
+            <div style="font-size:12px;color:var(--gray);">Ex : rapport généré chaque nuit à 3h sur les commandes du jour.</div>
+          </div>
+          <div style="padding:14px 18px;background:#EEF2FF;border:1px solid rgba(99,102,241,.2);border-radius:10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Streaming / Temps réel</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Traitement instantané</div>
+            <div style="font-size:12px;color:var(--gray);">Ex : détection de fraude bancaire en moins de 200 ms.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODULE 02 — STOCKAGE -->
+<section id="storage" class="section section-dark" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;right:-100px;top:-100px;width:350px;height:350px;background:var(--purple);border-radius:50%;opacity:.15;pointer-events:none;"></div>
+  <div style="position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal);"></div>
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 02 — Architectures</div>
+      <h2 class="section-title">Stockage & <span>Architectures</span></h2>
+      <p class="section-sub">D'où viennent les données et où vivent-elles ? Comprendre les différences entre les grandes familles de stockage.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:36px;max-width:680px;">
+      <div style="border-left:4px solid var(--teal);background:rgba(0,178,178,.08);border-radius:0 10px 10px 0;padding:16px 20px;">
+        <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Contexte Client — Fnac Darty</div>
+        <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">"Nos données sont partout : ERP, e-commerce, mobile, SAV... impossible de les croiser."</div>
+        <p style="font-size:13px;color:#8B8ECA;">Le défi n'est pas de collecter plus — c'est de <strong style="color:#fff;">centraliser intelligemment</strong>.</p>
+      </div>
+    </div>
+    <div class="reveal rv2" style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;">SQL vs NoSQL</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="card-dark">
+          <span class="badge badge-teal" style="margin-bottom:10px;">SQL · Relationnel</span>
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">Structure rigide & fiable</div>
+          <p style="font-size:12px;color:#8B8ECA;margin-bottom:12px;">Tables liées, schéma fixe, garanties ACID. Standard pour les données transactionnelles.</p>
+          <div class="code-block" style="background:rgba(0,0,0,.4);"><span class="kw">SELECT</span> user, revenue <span class="kw">FROM</span> orders<br><span class="kw">WHERE</span> date > <span class="str">'2024-01-01'</span></div>
+          <div style="margin-top:10px;font-size:11px;color:#6B6EA8;">Ex : PostgreSQL, MySQL, BigQuery</div>
+        </div>
+        <div class="card-dark">
+          <span class="badge badge-green" style="margin-bottom:10px;">NoSQL · Flexible</span>
+          <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">Flexibilité & scalabilité</div>
+          <p style="font-size:12px;color:#8B8ECA;margin-bottom:12px;">Pas de schéma imposé. Idéal pour des données hétérogènes à grande échelle ou en temps réel.</p>
+          <div class="code-block" style="background:rgba(0,0,0,.4);"><span class="kw">db.users.find</span>({<br>&nbsp;&nbsp;<span class="str">"plan"</span>: <span class="str">"premium"</span>,<br>&nbsp;&nbsp;<span class="str">"city"</span>: <span class="str">"Paris"</span><br>})</div>
+          <div style="margin-top:10px;font-size:11px;color:#6B6EA8;">Ex : MongoDB, Firestore, DynamoDB</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv3">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;">Data Lake · Data Warehouse · CDP</h3>
+      <div class="storage-cards" id="storage-cards">
+        <div class="storage-card selected" id="sc-lake" onclick="selectStorage('lake')">
+          <div class="sc-head"><div class="icon">🏞</div><div class="title">Data Lake</div><div class="sub">Stockage brut & flexible</div></div>
+          <div class="sc-body">
+            <div class="sc-row"><span class="dot">●</span><span>Tout y entre, dans tous les formats. Aucun schéma imposé à l'ingestion.</span></div>
+            <div class="sc-row"><span class="dot">●</span><span>Très économique, scalable à l'infini.</span></div>
+            <div class="sc-row"><span class="dot">●</span><span>Point de départ de la plupart des architectures modernes.</span></div>
+          </div>
+          <div class="sc-tools"><span class="badge badge-navy">AWS S3</span><span class="badge badge-navy">Google GCS</span><span class="badge badge-navy">Azure Blob</span></div>
+        </div>
+        <div class="storage-card" id="sc-dw" onclick="selectStorage('dw')">
+          <div class="sc-head"><div class="icon">🏢</div><div class="title">Data Warehouse</div><div class="sub">Entrepôt analytique structuré</div></div>
+          <div class="sc-body">
+            <div class="sc-row"><span class="dot">●</span><span>Données nettoyées, modélisées, optimisées pour le reporting.</span></div>
+            <div class="sc-row"><span class="dot">●</span><span>Performances élevées pour les requêtes analytiques complexes.</span></div>
+            <div class="sc-row"><span class="dot">●</span><span>Gouvernance et documentation du schéma.</span></div>
+          </div>
+          <div class="sc-tools"><span class="badge badge-navy">Snowflake</span><span class="badge badge-navy">BigQuery</span><span class="badge badge-navy">Redshift</span></div>
+        </div>
+        <div class="storage-card" id="sc-cdp" onclick="selectStorage('cdp')">
+          <div class="sc-head"><div class="icon">👤</div><div class="title">CDP</div><div class="sub">Customer Data Platform</div></div>
+          <div class="sc-body">
+            <div class="sc-row"><span class="dot">●</span><span>Unification des profils clients cross-canal.</span></div>
+            <div class="sc-row"><span class="dot">●</span><span>Vue 360° client, segmentation temps réel.</span></div>
+            <div class="sc-row"><span class="dot">●</span><span>Connexion directe aux outils marketing.</span></div>
+          </div>
+          <div class="sc-tools"><span class="badge badge-navy">Segment</span><span class="badge badge-navy">Weavenn</span><span class="badge badge-navy">mParticle</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 03 — APIs -->
+<section id="api" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 03 — Connectivité</div>
+      <h2 class="section-title">APIs : <span>les messagers</span> entre systèmes</h2>
+      <p class="section-sub">Comment les applications communiquent-elles entre elles ? Et pourquoi c'est fondamental pour comprendre toute architecture data.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:32px;">
+      <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:16px;padding:28px;">
+        <h3 style="font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:20px;">Comment fonctionne une API ?</h3>
+        <div class="api-flow">
+          <div class="api-node"><div class="icon">💻</div><div class="title">Votre Application</div><div class="sub">ex. Dashboard Converteo</div></div>
+          <div class="api-arrow"><span class="method get-m">GET</span><span class="arrow">→</span><span style="font-size:10px;color:var(--gray);">Requête HTTP</span></div>
+          <div class="api-node highlight"><div class="icon">⚡</div><div class="title" style="color:var(--teal-dk);">API</div><div class="sub">Point d'entrée standardisé</div></div>
+          <div class="api-arrow"><span class="method post-m">200 OK</span><span class="arrow">←</span><span style="font-size:10px;color:var(--gray);">Réponse JSON</span></div>
+          <div class="api-node"><div class="icon">🗄</div><div class="title">Serveur / BDD</div><div class="sub">ex. PostgreSQL</div></div>
+        </div>
+        <div style="margin-top:16px;padding:12px 16px;background:var(--teal-lt);border-radius:8px;font-size:12px;color:var(--gray-dk);">💡 <strong>L'API est un contrat :</strong> elle définit exactement quelles données peuvent être demandées, dans quel format, avec quelles permissions.</div>
+      </div>
+    </div>
+    <div class="reveal rv2" style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">GET vs POST : les deux gestes fondamentaux</h3>
+      <div class="method-cards">
+        <div class="method-card">
+          <div class="method-head"><span class="method-tag get">GET</span><span class="method-name">Lire une ressource</span></div>
+          <p style="font-size:12px;color:var(--gray);margin-bottom:12px;line-height:1.65;">Je veux <em>obtenir</em> de l'information. Idempotente : peut être appelée N fois sans rien modifier côté serveur.</p>
+          <div class="code-block"><span class="kw">GET</span> /api/v1/clients?id=<span class="num">123</span><br><span class="cmt">→ {"name": "Fnac Darty", "revenue": 4200000}</span></div>
+        </div>
+        <div class="method-card">
+          <div class="method-head"><span class="method-tag post">POST</span><span class="method-name">Créer / Envoyer des données</span></div>
+          <p style="font-size:12px;color:var(--gray);margin-bottom:12px;line-height:1.65;">Je veux <em>envoyer</em> de l'information. Les données sont dans le corps de la requête.</p>
+          <div class="code-block"><span class="kw">POST</span> /api/v1/leads<br>Body: {<span class="str">"email"</span>: <span class="str">"contact@fnac.fr"</span>}<br><span class="cmt">→ 201 Created</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv3">
+      <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:14px;padding:24px;">
+        <h3 style="font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:16px;">Partage temps réel vs échange de fichiers</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">❌ Échange de fichiers (legacy)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;color:var(--gray-dk);display:flex;gap:6px;"><span style="color:var(--red);">✗</span>Export CSV manuel chaque lundi matin</div>
+              <div style="font-size:12px;color:var(--gray-dk);display:flex;gap:6px;"><span style="color:var(--red);">✗</span>Données déjà obsolètes à l'arrivée</div>
+              <div style="font-size:12px;color:var(--gray-dk);display:flex;gap:6px;"><span style="color:var(--red);">✗</span>Risques d'erreurs de version et de perte</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--teal-dk);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">✓ API temps réel (moderne)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;color:var(--gray-dk);display:flex;gap:6px;"><span style="color:var(--green);">✓</span>Données synchronisées en continu</div>
+              <div style="font-size:12px;color:var(--gray-dk);display:flex;gap:6px;"><span style="color:var(--green);">✓</span>Toujours à jour (latence &lt; 1 seconde)</div>
+              <div style="font-size:12px;color:var(--gray-dk);display:flex;gap:6px;"><span style="color:var(--green);">✓</span>Logs et monitoring intégrés</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODULE 04 — ETL -->
+<section id="etl" class="section section-navy-soft">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 04 — Pipelines & Qualité</div>
+      <h2 class="section-title">ETL : <span>la cuisine</span> de la data</h2>
+      <p class="section-sub">Les données brutes sont inutilisables directement. Elles doivent être transformées avant d'alimenter l'analyse.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:32px;">
+      <div class="etl-grid">
+        <div class="etl-stage">
+          <div class="etl-letter e">E</div>
+          <div class="etl-title">Extract</div>
+          <div class="etl-sub">Extraire la donnée là où elle vit : bases de données, APIs, fichiers, SaaS.</div>
+          <div class="etl-list">
+            <div class="etl-item">Salesforce CRM</div>
+            <div class="etl-item">Google Analytics</div>
+            <div class="etl-item">ERP interne</div>
+            <div class="etl-item">Fichiers SFTP</div>
+          </div>
+        </div>
+        <div class="etl-arrow">→</div>
+        <div class="etl-stage">
+          <div class="etl-letter t">T</div>
+          <div class="etl-title">Transform</div>
+          <div class="etl-sub">L'étape la plus critique. Jusqu'à 80 % du temps d'un data engineer se passe ici.</div>
+          <div class="etl-list">
+            <div class="etl-item">Suppression des doublons</div>
+            <div class="etl-item">Valeurs manquantes</div>
+            <div class="etl-item">Normalisation des formats</div>
+            <div class="etl-item">Jointures entre tables</div>
+          </div>
+        </div>
+        <div class="etl-arrow">→</div>
+        <div class="etl-stage">
+          <div class="etl-letter l">L</div>
+          <div class="etl-title">Load</div>
+          <div class="etl-sub">La donnée propre arrive dans son environnement final, prête pour les équipes.</div>
+          <div class="etl-list">
+            <div class="etl-item">Snowflake / BigQuery</div>
+            <div class="etl-item">Looker / Tableau</div>
+            <div class="etl-item">CDP Marketing</div>
+            <div class="etl-item">API de diffusion</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv2">
+      <div class="callout callout-danger">
+        <div class="callout-label">Règle d'or — Qualité</div>
+        <div class="callout-title">🚨 "Garbage In, Garbage Out" — le principe fondamental</div>
+        <p>Un modèle IA entraîné sur des données de mauvaise qualité produira de mauvaises prédictions — même le meilleur algorithme ne peut pas compenser des données corrompues.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;">
+        <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:10px;padding:16px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">👥</div>
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Doublons</div>
+          <div style="font-size:11px;color:var(--gray);">Un même client compté deux fois fausse tous les calculs</div>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:10px;padding:16px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">∅</div>
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Valeurs manquantes</div>
+          <div style="font-size:11px;color:var(--gray);">Un champ "revenu" vide compromet toute segmentation</div>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:10px;padding:16px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">📅</div>
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Formats incohérents</div>
+          <div style="font-size:11px;color:var(--gray);">"01/06/2024" vs "2024-06-01" → impossible à agréger</div>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:10px;padding:16px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">🕰</div>
+          <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Données obsolètes</div>
+          <div style="font-size:11px;color:var(--gray);">Décision prise sur des données de l'an passé</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 05 — IA -->
+<section id="ai" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 05 — Intelligence Artificielle</div>
+      <h2 class="section-title">L'écosystème IA : <span>Modèle,</span> <span>LLM & Agent</span></h2>
+      <p class="section-sub">Trois concepts distincts que tout le monde confond. Les comprendre, c'est parler le même langage que les équipes tech.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:32px;">
+      <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:14px;padding:24px;margin-bottom:20px;">
+        <h3 style="font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:16px;">Comment un modèle IA apprend-il ?</h3>
+        <div style="display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:12px;">
+          <div style="text-align:center;padding:20px;background:var(--gray-lt);border-radius:10px;">
+            <div style="font-size:28px;margin-bottom:8px;">📚</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Données d'entraînement</div>
+            <div style="font-size:11px;color:var(--gray);">Des millions d'exemples labellisés</div>
+          </div>
+          <div style="text-align:center;font-size:11px;color:var(--teal);font-weight:700;">→ ajustement →</div>
+          <div style="text-align:center;padding:20px;background:var(--teal-lt);border:1.5px solid rgba(0,178,178,.2);border-radius:10px;">
+            <div style="font-size:28px;margin-bottom:8px;">🧠</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Modèle entraîné</div>
+            <div style="font-size:11px;color:var(--gray);">Capable d'inférence sur de nouvelles données</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv2" style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">Les 3 types d'apprentissage machine</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div class="ai-card">
+          <div class="icon">🏷</div><span class="badge badge-navy" style="margin-bottom:10px;">Supervisé</span>
+          <div class="title">Avec exemples connus</div>
+          <div class="body">Le modèle apprend à partir de données déjà labellisées par des humains.</div>
+          <div class="example">Cas client : prédiction de churn, scoring de leads</div>
+        </div>
+        <div class="ai-card">
+          <div class="icon">🔍</div><span class="badge badge-teal" style="margin-bottom:10px;">Non supervisé</span>
+          <div class="title">Auto-découverte</div>
+          <div class="body">Le modèle découvre lui-même des structures sans labels prédéfinis.</div>
+          <div class="example">Cas client : segmentation client, détection d'anomalies</div>
+        </div>
+        <div class="ai-card">
+          <div class="icon">🎮</div><span class="badge badge-purple" style="margin-bottom:10px;">Renforcement</span>
+          <div class="title">Essai / erreur / récompense</div>
+          <div class="body">L'agent maximise une récompense en testant des actions dans un environnement.</div>
+          <div class="example">Cas client : optimisation d'enchères, agents autonomes</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv3">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">Modèle · LLM · Agent : les vraies différences</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div style="background:#fff;border:2px solid var(--gray-bdr);border-radius:14px;overflow:hidden;">
+          <div style="background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">⚙️</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;">Modèle ML</div>
+          </div>
+          <div style="padding:16px;">
+            <span class="badge badge-navy" style="margin-bottom:10px;">Spécialisé, borné</span>
+            <p style="font-size:12px;color:var(--gray);line-height:1.65;margin-bottom:8px;">Prédit une chose précise. Entrée → Calcul → Sortie.</p>
+            <div style="font-size:11px;color:var(--teal-dk);font-style:italic;">Ex : prédit si un email est spam</div>
+          </div>
+        </div>
+        <div style="background:#fff;border:2px solid var(--teal);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,178,178,.15);">
+          <div style="background:linear-gradient(135deg,var(--teal-dk),var(--teal));padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">🧠</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;">LLM</div>
+          </div>
+          <div style="padding:16px;">
+            <span class="badge badge-teal" style="margin-bottom:10px;">Général, conversationnel</span>
+            <p style="font-size:12px;color:var(--gray);line-height:1.65;margin-bottom:8px;">Comprend et génère du texte. Répond à des instructions en langage naturel.</p>
+            <div style="font-size:11px;color:var(--teal-dk);font-style:italic;">Ex : GPT-4, Claude, Gemini, Mistral</div>
+          </div>
+        </div>
+        <div style="background:#fff;border:2px solid var(--gray-bdr);border-radius:14px;overflow:hidden;">
+          <div style="background:linear-gradient(135deg,var(--purple-dk),var(--violet));padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">🤖</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;">Agent IA</div>
+          </div>
+          <div style="padding:16px;">
+            <span class="badge badge-purple" style="margin-bottom:10px;">Autonome, actif</span>
+            <p style="font-size:12px;color:var(--gray);line-height:1.65;margin-bottom:8px;">LLM + outils + mémoire + planification. Prend des décisions en plusieurs étapes.</p>
+            <div style="font-size:11px;color:var(--teal-dk);font-style:italic;">Ex : agent analyse verbatims + envoie rapport</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 06 — AGENTS -->
+<section id="agents" class="section section-dark" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:var(--purple);border-radius:50%;opacity:.2;pointer-events:none;"></div>
+  <div style="position:absolute;left:-60px;bottom:-60px;width:200px;height:200px;background:var(--teal);border-radius:50%;opacity:.06;pointer-events:none;"></div>
+  <div style="position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal);"></div>
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="text-align:center;">Module 06 — Climax : L'IA Agentique</div>
+      <h2 class="section-title" style="text-align:center;">Quand l'IA passe<br>à <span>l'action autonome</span></h2>
+      <p class="section-sub" style="text-align:center;margin:0 auto 48px;">C'est la rupture fondamentale. L'IA ne répond plus — elle <strong style="color:#fff;">planifie, décide et agit</strong>.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:40px;">
+      <div style="border:2px solid var(--teal);border-radius:18px;padding:32px;background:rgba(0,178,178,.04);">
+        <div style="text-align:center;margin-bottom:24px;">
+          <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;">La Métaphore des Legos</div>
+          <h3 style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;">Assembler l'intelligence</h3>
+        </div>
+        <div class="lego-grid">
+          <div class="lego-card">
+            <div class="l-icon">📦</div>
+            <div class="l-badge"><span class="badge badge-ghost">Framework</span></div>
+            <div class="l-title">La boîte de jeu</div>
+            <div class="l-body">Les règles, l'environnement, les contraintes du système.</div>
+            <div class="l-tools">LangChain, AutoGen</div>
+          </div>
+          <div class="lego-card" style="border-color:rgba(0,178,178,.4);background:rgba(0,178,178,.06);">
+            <div class="l-icon">🧠</div>
+            <div class="l-badge"><span class="badge badge-teal">LLM</span></div>
+            <div class="l-title">Le cerveau</div>
+            <div class="l-body">La capacité de raisonnement, compréhension et génération.</div>
+            <div class="l-tools">GPT-4, Claude, Mistral</div>
+          </div>
+          <div class="lego-card">
+            <div class="l-icon">🔧</div>
+            <div class="l-badge"><span class="badge badge-gold">Outils</span></div>
+            <div class="l-title">Les bras actionneurs</div>
+            <div class="l-body">APIs, web, emails, bases de données, code exécutable.</div>
+            <div class="l-tools">Actions concrètes</div>
+          </div>
+          <div class="lego-card" style="border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.06);">
+            <div class="l-icon">🤖</div>
+            <div class="l-badge"><span class="badge badge-purple">Agent</span></div>
+            <div class="l-title">Le chef de chantier</div>
+            <div class="l-body">Orchestre le tout. Planifie, décide, exécute, itère.</div>
+            <div class="l-tools">LLM + Outils + Mémoire</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv2">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;">Un agent en action — Exemple Converteo</h3>
+      <div style="background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;">
+        <div style="padding:20px;background:rgba(0,178,178,.08);border-bottom:1px solid rgba(255,255,255,.06);">
+          <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Requête du consultant</div>
+          <p style="font-family:var(--font-head);font-size:15px;color:#fff;font-weight:600;">"Analyse tous les verbatims clients du Q3, identifie les irritants principaux, et envoie le rapport à l'équipe produit."</p>
+        </div>
+        <div style="padding:20px;">
+          <div style="font-size:10px;font-weight:700;color:#6B6EA8;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">Exécution de l'agent → 4 étapes autonomes</div>
+          <div class="agent-steps">
+            <div class="agent-step"><div class="step-num">1</div><div><div class="step-title">🔍 Interroge la base de données</div><div class="step-body">Exécute une requête SQL pour extraire les 10 000 avis du Q3. Aucune intervention humaine.</div></div></div>
+            <div class="agent-step"><div class="step-num">2</div><div><div class="step-title">🧠 Analyse et synthétise</div><div class="step-body">Lit les verbatims, détecte les thèmes récurrents et les irritants par segmentation sémantique.</div></div></div>
+            <div class="agent-step"><div class="step-num">3</div><div><div class="step-title">📝 Rédige le rapport exécutif</div><div class="step-body">Structure et rédige un rapport avec insights et recommandations priorisées.</div></div></div>
+            <div class="agent-step"><div class="step-num">4</div><div><div class="step-title">📨 Envoie l'email</div><div class="step-body">Expédie automatiquement le rapport à l'équipe produit avec les bonnes pièces jointes.</div></div></div>
+          </div>
+          <div style="margin-top:14px;padding:12px 16px;background:rgba(16,185,129,.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0;font-size:12px;color:#8B8ECA;">⏱ Temps d'exécution : <strong style="color:var(--green);">8 minutes</strong> — vs 2-3 jours d'analyse manuelle. Sans intervention humaine.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 07 — RAG & MCP -->
+<section id="rag" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 07 — Protocoles Avancés</div>
+      <h2 class="section-title">RAG & MCP : <span>l'IA qui sait</span> ce qu'elle ne sait pas</h2>
+      <p class="section-sub">Comment connecter un LLM à vos propres données — et comment les agents communiquent avec les outils du monde réel.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;" class="reveal rv1">
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px;">RAG <span style="font-family:var(--font-mono);font-size:12px;color:var(--gray);font-weight:400;">Retrieval-Augmented Generation</span></h3>
+        <p style="font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.65;">Un LLM connaît le monde jusqu'à sa date d'entraînement. Avec le RAG, on lui donne accès à <strong>vos documents en temps réel</strong>.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <div style="padding:12px 14px;background:var(--red-lt);border:1px solid rgba(239,68,68,.2);border-radius:8px;font-size:12px;color:var(--gray-dk);"><strong style="color:#991B1B;">❌ Sans RAG :</strong> "Quels sont les chiffres Fnac Darty Q3 ?" → Je n'ai pas accès à ces données.</div>
+          <div style="padding:12px 14px;background:var(--green-lt);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:12px;color:var(--gray-dk);"><strong style="color:#065F46;">✓ Avec RAG :</strong> Le système récupère les bons documents, les injecte dans le contexte, et répond avec précision et sources.</div>
+        </div>
+        <div class="rag-steps">
+          <div class="rag-step"><div class="rag-num">1</div><div><div class="rag-title">Question posée</div><div class="rag-body">"Quel est le taux de churn Q3 ?"</div></div></div>
+          <div class="rag-step"><div class="rag-num">2</div><div><div class="rag-title">Retrieval</div><div class="rag-body">Recherche vectorielle dans la base documentaire interne</div></div></div>
+          <div class="rag-step"><div class="rag-num">3</div><div><div class="rag-title">Augmentation</div><div class="rag-body">Les extraits pertinents sont injectés dans le prompt du LLM</div></div></div>
+          <div class="rag-step" style="border-color:var(--teal);"><div class="rag-num" style="background:var(--teal);">4</div><div><div class="rag-title" style="color:var(--teal-dk);">Génération</div><div class="rag-body">Le LLM génère une réponse ancrée sur vos données, avec sources</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px;">MCP <span style="font-family:var(--font-mono);font-size:12px;color:var(--gray);font-weight:400;">Model Context Protocol</span></h3>
+        <p style="font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.65;">Standard ouvert (Anthropic, 2024) permettant à un agent IA de se connecter à n'importe quel outil externe. L'USB-C de l'IA.</p>
+        <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:14px;padding:20px;">
+          <div style="text-align:center;margin-bottom:16px;">
+            <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));font-size:24px;margin-bottom:8px;">🤖</div>
+            <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);">Agent IA</div>
+          </div>
+          <div class="mcp-tools">
+            <div class="mcp-tool"><div class="mico">📁</div><div class="mname">Fichiers</div></div>
+            <div class="mcp-tool"><div class="mico">🗄</div><div class="mname">BDD</div></div>
+            <div class="mcp-tool"><div class="mico">🌐</div><div class="mname">Web</div></div>
+            <div class="mcp-tool"><div class="mico">📧</div><div class="mname">Email</div></div>
+            <div class="mcp-tool"><div class="mico">📊</div><div class="mname">BI / CRM</div></div>
+            <div class="mcp-tool"><div class="mico">🔧</div><div class="mname">APIs</div></div>
+          </div>
+          <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--teal-dk);font-style:italic;">↑ Tous connectés via le protocole MCP</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:14px;">
+          <div style="display:flex;gap:8px;font-size:12px;color:var(--gray-dk);"><span style="color:var(--teal);">●</span>Un agent, des dizaines d'outils connectables</div>
+          <div style="display:flex;gap:8px;font-size:12px;color:var(--gray-dk);"><span style="color:var(--teal);">●</span>Interface standardisée et sécurisée</div>
+          <div style="display:flex;gap:8px;font-size:12px;color:var(--gray-dk);"><span style="color:var(--teal);">●</span>Interopérable entre LLMs différents</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODULE 08 — BUSINESS -->
+<section id="business" class="section section-navy-soft">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Module 08 — Valeur Business</div>
+      <h2 class="section-title">Ce que ça change<br><span>pour vos missions</span></h2>
+      <p class="section-sub">Les cas d'usage concrets — et la posture du consultant tech-aware qui fait la différence.</p>
+    </div>
+    <div class="reveal rv1" style="margin-bottom:32px;">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">4 cas d'usage clés</h3>
+      <div class="use-cases">
+        <div class="use-case">
+          <div class="uc-head"><div class="uc-icon">🎯</div><div class="uc-badge"><span class="badge badge-teal">E-Commerce</span></div><div class="uc-title">Personnalisation à grande échelle</div></div>
+          <div class="uc-body">Recommandations produits individualisées en temps réel basées sur le comportement, l'historique et le contexte client. +15 à 35% de conversion selon les implémentations.</div>
+          <div class="uc-stack">Technos : CDP + Modèle ML + API temps réel</div>
+        </div>
+        <div class="use-case">
+          <div class="uc-head"><div class="uc-icon">⚡</div><div class="uc-badge"><span class="badge badge-green">Reporting</span></div><div class="uc-title">Automatisation des reportings</div></div>
+          <div class="uc-body">Pipeline data + agent IA = rapport hebdomadaire généré et envoyé automatiquement. Libère 2 à 3 jours par semaine d'analyse manuelle pour les équipes.</div>
+          <div class="uc-stack">Technos : ETL + LLM + Orchestrateur agentique</div>
+        </div>
+        <div class="use-case">
+          <div class="uc-head"><div class="uc-icon">📉</div><div class="uc-badge"><span class="badge badge-gold">Rétention</span></div><div class="uc-title">Analyse prédictive du churn</div></div>
+          <div class="uc-body">Identifier les clients susceptibles de partir 30 jours avant qu'ils ne le fassent. Déclencher automatiquement les actions de rétention ciblées via le CRM.</div>
+          <div class="uc-stack">Technos : ML supervisé + CDP + CRM intégré</div>
+        </div>
+        <div class="use-case">
+          <div class="uc-head"><div class="uc-icon">🤖</div><div class="uc-badge"><span class="badge badge-purple">Agents IA</span></div><div class="uc-title">Assistants sur-mesure</div></div>
+          <div class="uc-body">Agents capables de répondre aux questions métier complexes, déclencher des actions et prendre des décisions — basés sur les données internes du client.</div>
+          <div class="uc-stack">Technos : LLM + RAG + MCP + Outils métier</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv2" style="margin-bottom:32px;">
+      <div style="background:#fff;border:1.5px solid var(--gray-bdr);border-radius:16px;overflow:hidden;">
+        <div style="padding:20px 28px;border-bottom:1px solid var(--gray-bdr);background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));">
+          <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:#fff;">La posture du consultant <span style="color:var(--teal);">tech-aware</span></h3>
+          <p style="font-size:12px;color:#8B8ECA;margin-top:4px;">Avant / Après la formation</p>
+        </div>
+        <div class="posture-grid">
+          <div class="posture-col">
+            <div class="posture-label" style="color:var(--red);">❌ Avant — Posture "boîte noire"</div>
+            <div class="posture-item" style="background:var(--red-lt);"><span class="pi">💬</span>"L'IA est une boîte noire, je laisse les devs gérer."</div>
+            <div class="posture-item" style="background:var(--red-lt);"><span class="pi">💬</span>"Je ne sais pas pourquoi le pipeline est cassé."</div>
+            <div class="posture-item" style="background:var(--red-lt);"><span class="pi">💬</span>"Le rapport de nuit est en retard... je ne comprends pas."</div>
+          </div>
+          <div class="posture-col">
+            <div class="posture-label" style="color:var(--green);">✓ Après — Posture "tech-aware"</div>
+            <div class="posture-item" style="background:var(--green-lt);"><span class="pi">💬</span>"Quels sont vos besoins en qualité data pour le modèle ?"</div>
+            <div class="posture-item" style="background:var(--green-lt);"><span class="pi">💬</span>"Est-ce un problème d'extraction ou de transformation dans l'ETL ?"</div>
+            <div class="posture-item" style="background:var(--green-lt);"><span class="pi">💬</span>"Votre pipeline est en Batch — pourquoi pas du Streaming ici ?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rv3">
+      <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">Les 3 idées à retenir</h3>
+      <div class="takeaways">
+        <div class="takeaway"><div class="tk-num">01</div><div class="tk-title">La chaîne crée la valeur</div><div class="tk-body">La donnée brute ne vaut rien seule. Sa valeur naît de la chaîne complète : collecte → stockage → traitement → analyse → action.</div></div>
+        <div class="takeaway"><div class="tk-num">02</div><div class="tk-title">Qualité avant quantité</div><div class="tk-body">Garbage in = Garbage out. Un modèle parfait sur des données pourries donnera de mauvaises prédictions sans exception.</div></div>
+        <div class="takeaway"><div class="tk-num">03</div><div class="tk-title">De l'analyse à l'action</div><div class="tk-body">L'IA agentique fait passer notre métier de l'analyse vers l'action autonome. Ce changement est structurel et irréversible.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section section-dark" style="position:relative;overflow:hidden;">
+  <div style="position:absolute;right:-80px;top:-80px;width:280px;height:280px;background:var(--purple);border-radius:50%;opacity:.2;pointer-events:none;"></div>
+  <div style="position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal);"></div>
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="text-align:center;">Certification — Quiz Final</div>
+      <h2 class="section-title" style="text-align:center;">Êtes-vous <span>tech-aware</span> ?</h2>
+      <p class="section-sub" style="text-align:center;margin:0 auto 48px;">10 questions pour valider votre compréhension.</p>
+    </div>
+    <div class="quiz-wrap">
+      <div class="score-card" id="score-card">
+        <div class="score-emoji" id="score-emoji">🎯</div>
+        <div class="score-number" id="score-num"></div>
+        <div class="score-label" id="score-label"></div>
+        <button class="score-retry" onclick="resetQuiz()">Réessayer →</button>
+      </div>
+      <div class="quiz-prog-row" id="quiz-prog">
+        <span class="quiz-prog-label">Question <span id="q-cur">1</span> / 10</span>
+        <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="q-fill" style="width:10%"></div></div>
+        <span class="quiz-score-live" id="q-live">0 pts</span>
+      </div>
+      <div id="quiz-q"></div>
+      <div class="quiz-nav" id="quiz-nav">
+        <button class="quiz-next-btn" id="next-btn" onclick="nextQ()" disabled>Question suivante →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-bar">
+  <strong>Converteo · Tech Academy</strong> — Module 1 : Acculturation aux Métiers de la Tech &nbsp;·&nbsp; Formation interne &nbsp;·&nbsp; © Converteo 2026
+</footer>
+
+<script>
+const QUIZ = [
+  {q:"À quel type de donnée correspond un clic sur une bannière publicitaire ?",opts:["Donnée structurée","Donnée semi-structurée","Donnée non structurée"],ok:0,exp:"Un clic génère un événement enregistré dans un format tabulaire prédéfini (timestamp, user_id, banner_id...) — c'est une donnée structurée."},
+  {q:"Dans le cycle de vie de la donnée, quel est le bon ordre chronologique ?",opts:["Création → Visualisation → Nettoyage → Action → Archivage","Collecte → Traitement → Analyse → Stockage → Action","Collecte → Stockage → Traitement → Analyse → Action"],ok:2,exp:"On collecte d'abord, on stocke, on traite (nettoie, transforme), on analyse, puis on agit. Le stockage précède toujours le traitement."},
+  {q:"Quelle est la différence fondamentale entre un Data Warehouse et un Data Lake ?",opts:["Un Data Warehouse ne stocke que des données non structurées","Un Data Warehouse est un entrepôt analytique structuré, un Data Lake stocke tout type de fichiers en brut","Un Data Warehouse est toujours physique, le Data Lake toujours dans le cloud"],ok:1,exp:"Le Data Warehouse (ex: Snowflake) est structuré et optimisé pour l'analyse. Le Data Lake (ex: S3) accepte tout en brut, dans tous les formats."},
+  {q:"Que signifie l'acronyme ETL ?",opts:["Edit, Transform, Listen","Evaluate, Test, Load","Extract, Transform, Load"],ok:2,exp:"ETL = Extract (extraire des sources), Transform (nettoyer, normaliser), Load (charger en destination analytique)."},
+  {q:"Quelle est la différence entre une requête GET et une requête POST ?",opts:["GET lit des données sans les modifier, POST en crée ou en envoie","GET est plus lent que POST","POST est réservé aux administrateurs système"],ok:0,exp:"GET récupère de l'information (idempotent). POST envoie des données pour créer ou modifier une ressource côté serveur."},
+  {q:"Laquelle de ces affirmations décrit correctement un agent IA ?",opts:["C'est un modèle incapable d'accéder à internet","C'est un LLM équipé d'outils, d'une mémoire et capable de planifier des tâches de façon autonome","C'est un algorithme classique de traitement de données structurées"],ok:1,exp:"Un agent IA = LLM (cerveau) + Outils (bras) + Mémoire + Planification. Il peut agir dans le monde réel de façon autonome."},
+  {q:"Que signifie 'Garbage In, Garbage Out' dans le contexte de la data ?",opts:["Il faut toujours recycler ses anciens datasets","Un modèle entraîné sur de mauvaises données produira de mauvais résultats, même s'il est excellent","Les données inutiles doivent être archivées avant suppression"],ok:1,exp:"La qualité des données d'entrée détermine la qualité des sorties. Aucun algorithme ne compense des données corrompues ou incomplètes."},
+  {q:"Qu'est-ce que le RAG (Retrieval-Augmented Generation) ?",opts:["Un type de modèle de machine learning supervisé","Une technique qui permet à un LLM d'accéder à des documents externes en temps réel pour répondre avec précision","Un protocole de communication entre agents IA"],ok:1,exp:"Le RAG récupère des documents pertinents (retrieval), les injecte dans le contexte du LLM, qui génère ensuite une réponse ancrée sur ces données."},
+  {q:"Quel type d'apprentissage utilise-t-on pour une segmentation client sans labels prédéfinis ?",opts:["L'apprentissage supervisé","L'apprentissage non supervisé","L'apprentissage par renforcement"],ok:1,exp:"Sans labels (sans réponse connue à l'avance), on utilise l'apprentissage non supervisé. Le modèle découvre seul des groupes dans les données."},
+  {q:"Adopter la posture du consultant 'tech-aware' signifie :",opts:["Laisser les développeurs gérer l'architecture technique","Refuser l'IA car c'est une boîte noire","Comprendre les concepts tech pour cadrer les besoins, challenger l'architecture et identifier les risques de qualité"],ok:2,exp:"Tech-aware ne signifie pas coder — mais comprendre assez pour poser les bonnes questions, détecter les risques, et challenger intelligemment les choix techniques."}
+];
+
+let curQ=0,score=0,answered=false;
+
+function renderQ(idx){
+  answered=false;
+  const q=QUIZ[idx];
+  document.getElementById('q-cur').textContent=idx+1;
+  document.getElementById('q-fill').style.width=((idx+1)/QUIZ.length*100)+'%';
+  const btn=document.getElementById('next-btn');
+  btn.disabled=true;
+  btn.textContent=idx<QUIZ.length-1?'Question suivante →':'Voir mon score →';
+  document.getElementById('quiz-q').innerHTML=`
+    <div class="quiz-card">
+      <div class="quiz-q-label">Question ${idx+1}</div>
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-options" id="opts">
+        ${q.opts.map((o,i)=>`
+          <div class="quiz-opt" id="opt-${i}" onclick="pick(${idx},${i})">
+            <div class="quiz-opt-letter" id="dot-${i}">${String.fromCharCode(65+i)}</div>
+            <span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <div class="quiz-explanation" id="expl">
+        <div class="ql">Explication</div>
+        <p>${q.exp}</p>
+      </div>
+    </div>`;
+}
+
+function pick(qIdx,ansIdx){
+  if(answered)return;
+  answered=true;
+  const q=QUIZ[qIdx];
+  const correct=ansIdx===q.ok;
+  if(correct)score++;
+  document.getElementById('q-live').textContent=score+' pts';
+  q.opts.forEach((_,i)=>{
+    const opt=document.getElementById('opt-'+i);
+    const dot=document.getElementById('dot-'+i);
+    opt.classList.add('disabled');
+    if(i===q.ok){opt.classList.add('correct');dot.textContent='✓';}
+    else if(i===ansIdx&&!correct){opt.classList.add('wrong');dot.textContent='✗';}
+  });
+  document.getElementById('expl').style.display='block';
+  document.getElementById('next-btn').disabled=false;
+}
+
+function nextQ(){
+  if(!answered)return;
+  curQ++;
+  if(curQ>=QUIZ.length){showScore();return;}
+  renderQ(curQ);
+}
+
+function showScore(){
+  document.getElementById('quiz-q').style.display='none';
+  document.getElementById('quiz-nav').style.display='none';
+  document.getElementById('quiz-prog').style.display='none';
+  const card=document.getElementById('score-card');
+  card.style.display='block';
+  const pct=Math.round(score/QUIZ.length*100);
+  document.getElementById('score-num').textContent=score+' / '+QUIZ.length;
+  let emoji,label;
+  if(pct>=90){emoji='🏆';label='Excellent ! Vous êtes pleinement tech-aware. Certification Niveau 1 validée.';}
+  else if(pct>=70){emoji='✅';label='Très bien ! Vous maîtrisez les fondamentaux. Relisez les sections manquées.';}
+  else if(pct>=50){emoji='📚';label='En bonne voie ! Reprenez les modules correspondant à vos erreurs.';}
+  else{emoji='🔄';label='Reprenez le parcours depuis le début — les fondations sont essentielles !';}
+  document.getElementById('score-emoji').textContent=emoji;
+  document.getElementById('score-label').textContent=label;
+}
+
+function resetQuiz(){
+  curQ=0;score=0;answered=false;
+  document.getElementById('score-card').style.display='none';
+  document.getElementById('quiz-q').style.display='block';
+  document.getElementById('quiz-nav').style.display='flex';
+  document.getElementById('quiz-prog').style.display='flex';
+  document.getElementById('q-live').textContent='0 pts';
+  renderQ(0);
+}
+
+function selectTab(type){
+  document.querySelectorAll('.dt-tab').forEach((t,i)=>{
+    t.classList.toggle('active',['structured','semi','unstructured'][i]===type);
+  });
+  document.querySelectorAll('.dt-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+type).classList.add('active');
+}
+
+function selectStorage(type){
+  ['lake','dw','cdp'].forEach(t=>document.getElementById('sc-'+t).classList.toggle('selected',t===type));
+}
+
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+const navLinks=document.querySelectorAll('.nav-link:not(.cta)');
+const secObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+  });
+},{threshold:0.3});
+document.querySelectorAll('section[id]').forEach(s=>secObs.observe(s));
+
+window.addEventListener('scroll',()=>{
+  const pct=Math.round(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('reading-pct').textContent=pct+'%';
+});
+
+document.addEventListener('DOMContentLoaded',()=>renderQ(0));
+</script>
+</body>
+</html>
