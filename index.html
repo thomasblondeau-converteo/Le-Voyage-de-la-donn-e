@@ -113,8 +113,8 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
 .badge-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.15);}
 
 /* CODE */
-.code-block{background:#0D0F1A;border:1.5px solid rgba(255,255,255,.08);border-radius:10px;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.75;overflow-x:auto;}
-.code-block .kw{color:var(--teal);}.code-block .str{color:#6EE7B7;}.code-block .cmt{color:#4B5563;}.code-block .num{color:var(--gold);}
+.code-block{background:#1B1E33;border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.75;overflow-x:auto;color:#E8EAF6;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 16px rgba(13,15,26,.35);}
+.code-block .kw{color:#5EEAD4;font-weight:500;}.code-block .str{color:#A7F3D0;}.code-block .cmt{color:#9AA0C8;font-style:italic;}.code-block .num{color:#FBBF24;}
 
 /* DATA TYPE TABS */
 .data-type-tabs{display:flex;gap:8px;margin-bottom:0;}
@@ -139,6 +139,9 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
 .storage-card.selected{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,178,178,.15);}
 .sc-head{background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));padding:20px;text-align:center;}
 .sc-head .icon{font-size:32px;margin-bottom:10px;}
+.sc-ico{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:rgba(0,178,178,.14);border:1px solid rgba(0,178,178,.32);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,178,178,.12);}
+.sc-ico svg{width:26px;height:26px;stroke:var(--teal);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.storage-card:hover .sc-ico,.storage-card.selected .sc-ico{background:rgba(0,178,178,.22);border-color:rgba(0,178,178,.5);}
 .sc-head .title{font-family:var(--font-head);font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
 .sc-head .sub{font-size:11px;color:#8B8ECA;font-style:italic;}
 .sc-body{padding:18px;}
@@ -298,11 +301,199 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
   .nav-links{display:none;}
   .api-flow{grid-template-columns:1fr;}
 }
+
+/* =====================================================================
+   GAMIFICATION LAYER  (namespaced .gx-*)
+   Added on top of the existing design system. Reuses CSS variables,
+   card/badge conventions, navy/teal theme. Does NOT alter base styles.
+   ===================================================================== */
+
+/* --- Exercise shell: a card that frames each mini-game ------------- */
+.gx-ex{margin-top:40px;border-radius:16px;overflow:hidden;border:1.5px solid var(--gray-bdr);background:#fff;box-shadow:0 4px 24px rgba(30,28,82,.06);}
+.gx-ex.gx-on-dark{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05);box-shadow:none;}
+.gx-ex-head{display:flex;align-items:center;gap:14px;padding:18px 22px;background:linear-gradient(135deg,var(--navy-dk),var(--purple-dk));}
+.gx-ex-ico{width:40px;height:40px;border-radius:11px;background:rgba(0,178,178,.18);border:1px solid rgba(0,178,178,.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.gx-ex-titles{flex:1;min-width:0;}
+.gx-ex-eyebrow{font-size:9px;font-weight:700;color:var(--teal);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:3px;}
+.gx-ex-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:#fff;line-height:1.25;}
+.gx-ex-score{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--teal);background:rgba(0,178,178,.12);border:1px solid rgba(0,178,178,.3);border-radius:7px;padding:6px 11px;white-space:nowrap;flex-shrink:0;}
+.gx-ex-body{padding:22px;}
+.gx-on-dark .gx-ex-body{color:#cfd1ec;}
+.gx-instr{font-size:12.5px;color:var(--gray);line-height:1.6;margin-bottom:18px;}
+.gx-on-dark .gx-instr{color:#8B8ECA;}
+
+/* --- Generic chips / tokens (draggable-feeling items) -------------- */
+.gx-pool{display:flex;flex-wrap:wrap;gap:10px;}
+.gx-chip{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--gray-bdr);background:var(--gray-lt);font-size:12.5px;font-weight:600;color:var(--gray-dk);cursor:pointer;transition:all .18s;user-select:none;}
+.gx-chip:hover:not(.gx-locked){border-color:var(--teal);background:var(--teal-lt);transform:translateY(-2px);}
+.gx-chip.gx-active{border-color:var(--teal);background:var(--teal-lt);color:var(--teal-dk);box-shadow:0 0 0 3px rgba(0,178,178,.12);}
+.gx-chip.gx-ok{border-color:var(--green);background:var(--green-lt);color:#065F46;}
+.gx-chip.gx-ko{border-color:var(--red);background:var(--red-lt);color:#991B1B;}
+.gx-chip.gx-locked{cursor:default;opacity:.95;}
+.gx-chip .gx-mini{font-size:10px;opacity:.7;}
+
+/* --- Drop zones / category columns -------------------------------- */
+.gx-zones{display:grid;gap:14px;margin-bottom:18px;}
+.gx-zones.cols-3{grid-template-columns:repeat(3,1fr);}
+.gx-zone{border:1.5px dashed var(--gray-bdr);border-radius:12px;padding:14px;min-height:120px;background:var(--gray-lt);transition:all .18s;}
+.gx-zone.gx-hover{border-color:var(--teal);background:var(--teal-lt);}
+.gx-zone-title{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.gx-zone-sub{font-size:10.5px;color:var(--gray);margin-bottom:10px;line-height:1.4;}
+.gx-zone-items{display:flex;flex-direction:column;gap:7px;}
+
+/* --- Drag & drop states (Ex1 / Ex5 classifiers) ------------------- */
+.gx-chip[draggable="true"]{cursor:grab;}
+.gx-chip[draggable="true"]:active{cursor:grabbing;}
+.gx-chip .gx-grip{font-size:13px;line-height:1;color:var(--gray);opacity:.55;margin-right:1px;}
+.gx-chip.gx-active .gx-grip,.gx-chip:hover .gx-grip{color:var(--teal);opacity:.9;}
+.gx-chip.gx-dragging{opacity:.45;transform:scale(.96);border-style:dashed;box-shadow:none;}
+.gx-zone.gx-hover{border-color:var(--teal);border-style:solid;background:var(--teal-lt);box-shadow:0 0 0 3px rgba(0,178,178,.14);transform:translateY(-1px);}
+.gx-zone.gx-reject{border-color:var(--red);background:var(--red-lt);}
+.gx-pool.gx-droppool{display:flex;flex-wrap:wrap;gap:10px;min-height:48px;border:1.5px dashed transparent;border-radius:12px;padding:4px;transition:all .18s;}
+.gx-pool.gx-droppool.gx-hover{border-color:var(--teal);background:var(--teal-lt);}
+.gx-chip.gx-placed-in{animation:gx-drop-in .32s cubic-bezier(.34,1.56,.64,1);}
+@keyframes gx-drop-in{0%{transform:scale(.7);opacity:.3;}100%{transform:scale(1);opacity:1;}}
+.gx-chip.gx-ok{animation:gx-correct .45s ease;}
+@keyframes gx-correct{0%{transform:scale(1);}40%{transform:scale(1.06);}100%{transform:scale(1);}}
+.gx-chip.gx-ko{animation:gx-shake .4s ease;}
+@keyframes gx-shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+
+/* --- Drag hint banner --------------------------------------------- */
+.gx-hint{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--teal-dk);background:var(--teal-lt);border:1px solid rgba(0,178,178,.25);border-radius:999px;padding:5px 12px;margin-bottom:14px;}
+.gx-on-dark .gx-hint{color:#7EE7E7;background:rgba(0,178,178,.12);border-color:rgba(0,178,178,.3);}
+.gx-hint svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;}
+
+/* --- Buttons ------------------------------------------------------- */
+.gx-btn{display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:var(--navy-dk);font-family:var(--font-body);font-size:13px;font-weight:700;padding:11px 22px;border:none;border-radius:9px;cursor:pointer;transition:all .2s;}
+.gx-btn:hover:not(:disabled){background:#00CECE;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,178,178,.3);}
+.gx-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.gx-btn-ghost{background:transparent;border:1.5px solid var(--gray-bdr);color:var(--gray-dk);}
+.gx-on-dark .gx-btn-ghost{border-color:rgba(255,255,255,.2);color:#cfd1ec;}
+.gx-btn-ghost:hover:not(:disabled){border-color:var(--teal);color:var(--teal-dk);background:var(--teal-lt);box-shadow:none;transform:translateY(-2px);}
+.gx-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;}
+
+/* --- Feedback panel ----------------------------------------------- */
+.gx-fb{display:none;margin-top:16px;padding:14px 18px;border-radius:0 10px 10px 0;border-left:4px solid var(--teal);background:var(--teal-lt);}
+.gx-fb.show{display:block;animation:gx-fade .35s ease;}
+.gx-fb.good{border-left-color:var(--green);background:var(--green-lt);}
+.gx-fb.bad{border-left-color:var(--gold);background:var(--gold-lt);}
+.gx-fb-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;color:var(--teal);}
+.gx-fb.good .gx-fb-label{color:#065F46;}.gx-fb.bad .gx-fb-label{color:#92400E;}
+.gx-fb p{font-size:12.5px;color:var(--gray-dk);line-height:1.6;margin:0;}
+.gx-fb p + p{margin-top:8px;}
+@keyframes gx-fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* --- Badge earned (module completed) ------------------------------ */
+.gx-earned{display:none;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:10px;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(0,178,178,.1));border:1.5px solid rgba(245,158,11,.35);}
+.gx-earned.show{display:flex;animation:gx-pop .4s cubic-bezier(.34,1.56,.64,1);}
+.gx-earned .ico{font-size:24px;}
+.gx-earned .txt{font-size:12px;color:var(--gray-dk);}
+.gx-on-dark .gx-earned .txt{color:#e8e9ff;}
+.gx-earned .txt b{font-family:var(--font-head);color:var(--navy);}
+.gx-on-dark .gx-earned .txt b{color:#fff;}
+@keyframes gx-pop{0%{opacity:0;transform:scale(.85);}100%{opacity:1;transform:scale(1);}}
+
+/* --- API simulator ------------------------------------------------- */
+.gx-term{background:#1B1E33;border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.7;color:#E8EAF6;min-height:90px;white-space:pre-wrap;word-break:break-word;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 16px rgba(13,15,26,.35);}
+.gx-term .gx-status{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:700;font-size:11px;}
+.gx-term .s200{background:rgba(16,185,129,.22);color:#A7F3D0;}
+.gx-term .s201{background:rgba(0,178,178,.22);color:#5eead4;}
+.gx-term .s400{background:rgba(239,68,68,.22);color:#FCA5A5;}
+.gx-seg{display:inline-flex;border:1.5px solid var(--gray-bdr);border-radius:9px;overflow:hidden;}
+.gx-seg button{border:none;background:#fff;padding:9px 18px;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--gray);cursor:pointer;transition:all .18s;}
+.gx-seg button.on{background:var(--navy-dk);color:var(--teal);}
+.gx-field{display:flex;flex-direction:column;gap:6px;}
+.gx-field label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);}
+.gx-select{font-family:var(--font-mono);font-size:12px;padding:9px 12px;border:1.5px solid var(--gray-bdr);border-radius:8px;background:#fff;color:var(--gray-dk);cursor:pointer;}
+.gx-select:focus{outline:none;border-color:var(--teal);}
+
+/* --- ETL ordered cleaning ----------------------------------------- */
+.gx-table{width:100%;border-collapse:collapse;font-size:11.5px;font-family:var(--font-mono);}
+.gx-table th{background:var(--navy-dk);color:#cfd1ec;padding:8px 10px;text-align:left;font-weight:600;}
+.gx-table td{padding:7px 10px;border-bottom:1px solid var(--gray-bdr);color:var(--gray-dk);}
+.gx-table tr.gx-bad td{background:var(--red-lt);}
+.gx-table tr.gx-fixed td{background:var(--green-lt);text-decoration:none;}
+.gx-table .gx-flag{font-size:9px;color:var(--red);font-weight:700;}
+
+/* --- Sequencing (RAG) --------------------------------------------- */
+.gx-seq{display:flex;flex-direction:column;gap:8px;}
+.gx-seq-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--gray-bdr);border-radius:10px;background:#fff;cursor:grab;transition:all .15s;}
+.gx-seq-item:hover{border-color:var(--teal);}
+.gx-seq-item.gx-dragging{opacity:.4;border-style:dashed;}
+.gx-seq-item:active{cursor:grabbing;}
+.gx-seq-item.gx-drop-before{box-shadow:0 -3px 0 -1px var(--teal);}
+.gx-seq-item.gx-drop-after{box-shadow:0 3px 0 -1px var(--teal);}
+.gx-seq-item.gx-ok{animation:gx-correct .45s ease;}
+.gx-seq-item.gx-ok{border-color:var(--green);background:var(--green-lt);}
+.gx-seq-item.gx-ko{border-color:var(--red);background:var(--red-lt);}
+.gx-seq-num{width:24px;height:24px;border-radius:50%;background:var(--navy-dk);color:var(--teal);font-family:var(--font-mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.gx-seq-label{font-size:13px;font-weight:600;color:var(--navy);flex:1;}
+.gx-seq-grip{color:var(--gray);font-size:16px;}
+
+/* --- Agent builder ------------------------------------------------- */
+.gx-builder{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.gx-build-col .gx-build-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.gx-workflow{margin-top:18px;padding:18px;border-radius:12px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);display:none;}
+.gx-workflow.show{display:block;animation:gx-fade .4s ease;}
+.gx-wf-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.gx-wf-node{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:9px;background:rgba(0,178,178,.12);border:1px solid rgba(0,178,178,.3);font-size:12px;font-weight:600;color:#cfd1ec;}
+.gx-wf-arrow{color:var(--teal);font-size:16px;}
+
+/* --- Business case ------------------------------------------------- */
+.gx-opts{display:flex;flex-direction:column;gap:10px;}
+.gx-opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1.5px solid var(--gray-bdr);border-radius:11px;background:var(--gray-lt);cursor:pointer;transition:all .18s;}
+.gx-opt:hover:not(.gx-locked){border-color:var(--teal);background:var(--teal-lt);}
+.gx-opt.gx-active{border-color:var(--teal);background:var(--teal-lt);box-shadow:0 0 0 3px rgba(0,178,178,.1);}
+.gx-opt.gx-ok{border-color:var(--green);background:var(--green-lt);}
+.gx-opt.gx-ko{border-color:var(--red);background:var(--red-lt);}
+.gx-opt-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--gray-bdr);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;}
+.gx-opt.gx-active .gx-opt-radio{border-color:var(--teal);}
+.gx-opt.gx-ok .gx-opt-radio{border-color:var(--green);background:var(--green);color:#fff;}
+.gx-opt.gx-ko .gx-opt-radio{border-color:var(--red);background:var(--red);color:#fff;}
+.gx-opt-text{font-size:13px;color:var(--gray-dk);line-height:1.5;}
+.gx-opt-text b{color:var(--navy);font-family:var(--font-head);}
+
+/* --- Floating global progress widget ------------------------------ */
+#gx-hud{position:fixed;right:18px;bottom:18px;z-index:150;background:var(--navy-dk);border:1.5px solid var(--teal);border-radius:14px;padding:12px 16px;box-shadow:0 12px 36px rgba(22,20,62,.4);display:flex;align-items:center;gap:14px;transition:transform .25s ease,opacity .25s ease;}
+#gx-hud.gx-min{transform:translateY(0);}
+#gx-hud .gx-hud-xp{display:flex;flex-direction:column;}
+#gx-hud .gx-hud-xp .n{font-family:var(--font-head);font-size:18px;font-weight:900;color:var(--teal);line-height:1;}
+#gx-hud .gx-hud-xp .l{font-size:9px;color:#8B8ECA;letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+#gx-hud .gx-hud-ring{position:relative;width:42px;height:42px;flex-shrink:0;}
+#gx-hud .gx-hud-ring svg{transform:rotate(-90deg);}
+#gx-hud .gx-hud-ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:700;color:#fff;}
+#gx-hud .gx-hud-badges{display:flex;gap:3px;max-width:84px;flex-wrap:wrap;}
+#gx-hud .gx-hud-badge{font-size:13px;filter:grayscale(1);opacity:.35;transition:all .3s;}
+#gx-hud .gx-hud-badge.on{filter:grayscale(0);opacity:1;transform:scale(1.1);}
+.gx-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);z-index:300;background:var(--navy-dk);border:1.5px solid var(--teal);border-radius:12px;padding:12px 22px;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:9px;}
+.gx-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.gx-toast .xp{color:var(--teal);font-family:var(--font-head);font-weight:900;}
+
+@media(max-width:900px){
+  .gx-zones.cols-3{grid-template-columns:1fr;}
+  .gx-builder{grid-template-columns:1fr;}
+  #gx-hud{right:12px;bottom:12px;padding:10px 12px;gap:10px;}
+  #gx-hud .gx-hud-badges{max-width:60px;}
+}
 </style>
 </head>
 <body>
 
 <div id="progress-bar" style="width:0%"></div>
+
+<!-- ===== Gamification HUD: global XP, completion ring, module badges ===== -->
+<div id="gx-hud" aria-label="Progression d'apprentissage">
+  <div class="gx-hud-ring">
+    <svg width="42" height="42" viewBox="0 0 42 42">
+      <circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"></circle>
+      <circle id="gx-hud-arc" cx="21" cy="21" r="17" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="106.8"></circle>
+    </svg>
+    <div class="pct" id="gx-hud-pct">0%</div>
+  </div>
+  <div class="gx-hud-xp"><span class="n" id="gx-hud-xp">0</span><span class="l">XP</span></div>
+  <div class="gx-hud-badges" id="gx-hud-badges"></div>
+</div>
+<div class="gx-toast" id="gx-toast"></div>
 
 <nav id="navbar">
   <div class="nav-inner">
@@ -460,6 +651,45 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
         </div>
       </div>
     </div>
+    <!-- ============ EXERCISE · MODULE 01 · Data classification ============ -->
+    <div class="gx-ex reveal" id="gx-ex1" data-gx-module="data">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">🎯</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Exercice interactif · 2 min</div>
+          <div class="gx-ex-title">Classez la donnée : structurée, semi ou non structurée ?</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex1-score">0 / 6</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr">Glissez-déposez chaque exemple dans la bonne catégorie — ou cliquez pour le sélectionner puis cliquez sur une zone (tactile).</p>
+        <div class="gx-hint"><svg viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg> Glissez les blocs dans la bonne zone</div>
+        <div class="gx-pool gx-droppool" id="gx-ex1-pool"></div>
+        <div class="gx-zones cols-3" style="margin-top:18px;">
+          <div class="gx-zone" data-cat="structured">
+            <div class="gx-zone-title">📊 Structurée</div>
+            <div class="gx-zone-sub">Tableaux, lignes & colonnes, schéma fixe</div>
+            <div class="gx-zone-items" data-zone="structured"></div>
+          </div>
+          <div class="gx-zone" data-cat="semi">
+            <div class="gx-zone-title">🔖 Semi-structurée</div>
+            <div class="gx-zone-sub">JSON, XML, e-mails — structure souple</div>
+            <div class="gx-zone-items" data-zone="semi"></div>
+          </div>
+          <div class="gx-zone" data-cat="unstructured">
+            <div class="gx-zone-title">🖼 Non structurée</div>
+            <div class="gx-zone-sub">Images, audio, texte libre, vidéo</div>
+            <div class="gx-zone-items" data-zone="unstructured"></div>
+          </div>
+        </div>
+        <div class="gx-actions">
+          <button class="gx-btn" id="gx-ex1-check" disabled onclick="GX.ex1.check()">Valider mon classement</button>
+          <button class="gx-btn gx-btn-ghost" onclick="GX.ex1.reset()">Recommencer</button>
+        </div>
+        <div class="gx-fb" id="gx-ex1-fb"></div>
+        <div class="gx-earned" id="gx-ex1-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Maître de la Donnée</b><br>+50 XP · Module 01 validé</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -489,14 +719,14 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
           <span class="badge badge-teal" style="margin-bottom:10px;">SQL · Relationnel</span>
           <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">Structure rigide & fiable</div>
           <p style="font-size:12px;color:#8B8ECA;margin-bottom:12px;">Tables liées, schéma fixe, garanties ACID. Standard pour les données transactionnelles.</p>
-          <div class="code-block" style="background:rgba(0,0,0,.4);"><span class="kw">SELECT</span> user, revenue <span class="kw">FROM</span> orders<br><span class="kw">WHERE</span> date > <span class="str">'2024-01-01'</span></div>
+          <div class="code-block" style="background:#232645;"><span class="kw">SELECT</span> user, revenue <span class="kw">FROM</span> orders<br><span class="kw">WHERE</span> date > <span class="str">'2024-01-01'</span></div>
           <div style="margin-top:10px;font-size:11px;color:#6B6EA8;">Ex : PostgreSQL, MySQL, BigQuery</div>
         </div>
         <div class="card-dark">
           <span class="badge badge-green" style="margin-bottom:10px;">NoSQL · Flexible</span>
           <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">Flexibilité & scalabilité</div>
           <p style="font-size:12px;color:#8B8ECA;margin-bottom:12px;">Pas de schéma imposé. Idéal pour des données hétérogènes à grande échelle ou en temps réel.</p>
-          <div class="code-block" style="background:rgba(0,0,0,.4);"><span class="kw">db.users.find</span>({<br>&nbsp;&nbsp;<span class="str">"plan"</span>: <span class="str">"premium"</span>,<br>&nbsp;&nbsp;<span class="str">"city"</span>: <span class="str">"Paris"</span><br>})</div>
+          <div class="code-block" style="background:#232645;"><span class="kw">db.users.find</span>({<br>&nbsp;&nbsp;<span class="str">"plan"</span>: <span class="str">"premium"</span>,<br>&nbsp;&nbsp;<span class="str">"city"</span>: <span class="str">"Paris"</span><br>})</div>
           <div style="margin-top:10px;font-size:11px;color:#6B6EA8;">Ex : MongoDB, Firestore, DynamoDB</div>
         </div>
       </div>
@@ -505,7 +735,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
       <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;">Data Lake · Data Warehouse · CDP</h3>
       <div class="storage-cards" id="storage-cards">
         <div class="storage-card selected" id="sc-lake" onclick="selectStorage('lake')">
-          <div class="sc-head"><div class="icon">🏞</div><div class="title">Data Lake</div><div class="sub">Stockage brut & flexible</div></div>
+          <div class="sc-head"><div class="sc-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><div class="title">Data Lake</div><div class="sub">Stockage brut & flexible</div></div>
           <div class="sc-body">
             <div class="sc-row"><span class="dot">●</span><span>Tout y entre, dans tous les formats. Aucun schéma imposé à l'ingestion.</span></div>
             <div class="sc-row"><span class="dot">●</span><span>Très économique, scalable à l'infini.</span></div>
@@ -514,7 +744,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
           <div class="sc-tools"><span class="badge badge-navy">AWS S3</span><span class="badge badge-navy">Google GCS</span><span class="badge badge-navy">Azure Blob</span></div>
         </div>
         <div class="storage-card" id="sc-dw" onclick="selectStorage('dw')">
-          <div class="sc-head"><div class="icon">🏢</div><div class="title">Data Warehouse</div><div class="sub">Entrepôt analytique structuré</div></div>
+          <div class="sc-head"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/><path d="M12 9v5"/></svg></div><div class="title">Data Warehouse</div><div class="sub">Entrepôt analytique structuré</div></div>
           <div class="sc-body">
             <div class="sc-row"><span class="dot">●</span><span>Données nettoyées, modélisées, optimisées pour le reporting.</span></div>
             <div class="sc-row"><span class="dot">●</span><span>Performances élevées pour les requêtes analytiques complexes.</span></div>
@@ -523,7 +753,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
           <div class="sc-tools"><span class="badge badge-navy">Snowflake</span><span class="badge badge-navy">BigQuery</span><span class="badge badge-navy">Redshift</span></div>
         </div>
         <div class="storage-card" id="sc-cdp" onclick="selectStorage('cdp')">
-          <div class="sc-head"><div class="icon">👤</div><div class="title">CDP</div><div class="sub">Customer Data Platform</div></div>
+          <div class="sc-head"><div class="sc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="12" cy="12" r="10"/></svg></div><div class="title">CDP</div><div class="sub">Customer Data Platform</div></div>
           <div class="sc-body">
             <div class="sc-row"><span class="dot">●</span><span>Unification des profils clients cross-canal.</span></div>
             <div class="sc-row"><span class="dot">●</span><span>Vue 360° client, segmentation temps réel.</span></div>
@@ -531,6 +761,27 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
           </div>
           <div class="sc-tools"><span class="badge badge-navy">Segment</span><span class="badge badge-navy">Weavenn</span><span class="badge badge-navy">mParticle</span></div>
         </div>
+      </div>
+    </div>
+    <!-- ============ EXERCISE · MODULE 02 · Storage matching ============ -->
+    <div class="gx-ex gx-on-dark reveal" id="gx-ex2" data-gx-module="storage">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">🔗</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Exercice interactif · 2 min</div>
+          <div class="gx-ex-title">Associez chaque besoin métier à la bonne solution</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex2-score">0 / 5</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr">Pour chaque besoin client, choisissez la brique de stockage la plus adaptée.</p>
+        <div id="gx-ex2-rows"></div>
+        <div class="gx-actions">
+          <button class="gx-btn" id="gx-ex2-check" disabled onclick="GX.ex2.check()">Vérifier mes choix</button>
+          <button class="gx-btn gx-btn-ghost" onclick="GX.ex2.reset()">Recommencer</button>
+        </div>
+        <div class="gx-fb" id="gx-ex2-fb"></div>
+        <div class="gx-earned" id="gx-ex2-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Architecte Data</b><br>+50 XP · Module 02 validé</span></div>
       </div>
     </div>
   </div>
@@ -593,6 +844,44 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    <!-- ============ EXERCISE · MODULE 03 · API simulator ============ -->
+    <div class="gx-ex reveal" id="gx-ex3" data-gx-module="api">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">📡</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Simulateur interactif · 2 min</div>
+          <div class="gx-ex-title">Lancez votre propre requête API</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex3-score">0 appels</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr">Choisissez une méthode, un endpoint et observez la réponse simulée du serveur (statut HTTP + JSON).</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px;">
+          <div class="gx-field">
+            <label>Méthode</label>
+            <div class="gx-seg" id="gx-ex3-method">
+              <button class="on" data-m="GET" onclick="GX.ex3.setMethod('GET')">GET</button>
+              <button data-m="POST" onclick="GX.ex3.setMethod('POST')">POST</button>
+            </div>
+          </div>
+          <div class="gx-field" style="flex:1;min-width:200px;">
+            <label>Endpoint</label>
+            <select class="gx-select" id="gx-ex3-endpoint" onchange="GX.ex3.render()"></select>
+          </div>
+          <button class="gx-btn" onclick="GX.ex3.send()">Envoyer ▸</button>
+        </div>
+        <div class="gx-field" id="gx-ex3-payload-wrap" style="margin-bottom:16px;display:none;">
+          <label>Payload envoyé (POST)</label>
+          <div class="gx-term" id="gx-ex3-payload" style="min-height:auto;"></div>
+        </div>
+        <div class="gx-field">
+          <label>Réponse du serveur</label>
+          <div class="gx-term" id="gx-ex3-resp">// Configurez une requête puis cliquez sur « Envoyer ».</div>
+        </div>
+        <div class="gx-fb" id="gx-ex3-fb"></div>
+        <div class="gx-earned" id="gx-ex3-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Connecteur d'APIs</b><br>+50 XP · Module 03 validé</span></div>
       </div>
     </div>
   </div>
@@ -674,6 +963,30 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
           <div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;">Données obsolètes</div>
           <div style="font-size:11px;color:var(--gray);">Décision prise sur des données de l'an passé</div>
         </div>
+      </div>
+    </div>
+    <!-- ============ EXERCISE · MODULE 04 · ETL cleaning ============ -->
+    <div class="gx-ex reveal" id="gx-ex4" data-gx-module="etl">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">🧹</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Mini-jeu interactif · 3 min</div>
+          <div class="gx-ex-title">Nettoyez ce dataset client (dans le bon ordre)</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex4-score">0 / 3</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr">Voici un jeu de données brut, plein de défauts. Appliquez les actions de nettoyage <b>dans l'ordre logique</b> et observez la transformation en direct.</p>
+        <div style="overflow-x:auto;border-radius:10px;border:1.5px solid var(--gray-bdr);margin-bottom:16px;">
+          <table class="gx-table" id="gx-ex4-table"></table>
+        </div>
+        <div class="gx-instr" style="margin-bottom:10px;">Étape <b id="gx-ex4-step">1</b>/3 — quelle action appliquer maintenant ?</div>
+        <div class="gx-pool" id="gx-ex4-actions"></div>
+        <div class="gx-actions">
+          <button class="gx-btn gx-btn-ghost" onclick="GX.ex4.reset()">Recommencer</button>
+        </div>
+        <div class="gx-fb" id="gx-ex4-fb"></div>
+        <div class="gx-earned" id="gx-ex4-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Chef de la Data Quality</b><br>+50 XP · Module 04 validé</span></div>
       </div>
     </div>
   </div>
@@ -766,6 +1079,45 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
         </div>
       </div>
     </div>
+    <!-- ============ EXERCISE · MODULE 05 · AI vs LLM vs Agent ============ -->
+    <div class="gx-ex reveal" id="gx-ex5" data-gx-module="ai">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">🧠</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Exercice interactif · 2 min</div>
+          <div class="gx-ex-title">Modèle ML, LLM ou Agent ? Classez les cas d'usage</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex5-score">0 / 6</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr">Glissez-déposez chaque cas d'usage dans la bonne famille — ou cliquez pour sélectionner puis cliquez sur une zone (tactile).</p>
+        <div class="gx-hint"><svg viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg> Glissez les blocs dans la bonne zone</div>
+        <div class="gx-pool gx-droppool" id="gx-ex5-pool"></div>
+        <div class="gx-zones cols-3" style="margin-top:18px;">
+          <div class="gx-zone" data-cat="model">
+            <div class="gx-zone-title">⚙️ Modèle ML</div>
+            <div class="gx-zone-sub">Prédit / classe sur données structurées</div>
+            <div class="gx-zone-items" data-zone="model"></div>
+          </div>
+          <div class="gx-zone" data-cat="llm">
+            <div class="gx-zone-title">💬 LLM</div>
+            <div class="gx-zone-sub">Comprend & génère du langage</div>
+            <div class="gx-zone-items" data-zone="llm"></div>
+          </div>
+          <div class="gx-zone" data-cat="agent">
+            <div class="gx-zone-title">🤖 Agent</div>
+            <div class="gx-zone-sub">Planifie, utilise des outils, agit</div>
+            <div class="gx-zone-items" data-zone="agent"></div>
+          </div>
+        </div>
+        <div class="gx-actions">
+          <button class="gx-btn" id="gx-ex5-check" disabled onclick="GX.ex5.check()">Valider</button>
+          <button class="gx-btn gx-btn-ghost" onclick="GX.ex5.reset()">Recommencer</button>
+        </div>
+        <div class="gx-fb" id="gx-ex5-fb"></div>
+        <div class="gx-earned" id="gx-ex5-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Cartographe de l'IA</b><br>+50 XP · Module 05 validé</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -837,6 +1189,27 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
         </div>
       </div>
     </div>
+    <!-- ============ EXERCISE · MODULE 06 · Agent builder ============ -->
+    <div class="gx-ex gx-on-dark reveal" id="gx-ex6" data-gx-module="agents">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">🛠</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Atelier interactif · 2 min</div>
+          <div class="gx-ex-title">Composez votre propre agent IA</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex6-score">0 / 4</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr">Choisissez les 4 briques de votre agent. Une fois complet, générez son workflow visuel.</p>
+        <div class="gx-builder" id="gx-ex6-builder"></div>
+        <div class="gx-actions">
+          <button class="gx-btn" id="gx-ex6-build" disabled onclick="GX.ex6.build()">Générer le workflow ▸</button>
+          <button class="gx-btn gx-btn-ghost" onclick="GX.ex6.reset()">Réinitialiser</button>
+        </div>
+        <div class="gx-workflow" id="gx-ex6-wf"></div>
+        <div class="gx-earned" id="gx-ex6-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Bâtisseur d'Agents</b><br>+50 XP · Module 06 validé</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -886,6 +1259,37 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
           <div style="display:flex;gap:8px;font-size:12px;color:var(--gray-dk);"><span style="color:var(--teal);">●</span>Interface standardisée et sécurisée</div>
           <div style="display:flex;gap:8px;font-size:12px;color:var(--gray-dk);"><span style="color:var(--teal);">●</span>Interopérable entre LLMs différents</div>
         </div>
+      </div>
+    </div>
+    <!-- ============ EXERCISE · MODULE 07 · RAG sequencing + MCP ============ -->
+    <div class="gx-ex reveal" id="gx-ex7" data-gx-module="rag">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">🔄</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Double exercice · 3 min</div>
+          <div class="gx-ex-title">Reconstituez le flux RAG &amp; branchez les bons outils MCP</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex7-score">0 / 2</div>
+      </div>
+      <div class="gx-ex-body">
+        <p class="gx-instr"><b>Partie A — RAG.</b> Glissez-déposez les étapes pour reconstituer le pipeline, de la question à la réponse.</p>
+        <div class="gx-hint"><svg viewBox="0 0 24 24"><path d="M8 6l-3 3 3 3"/><path d="M16 6l3 3-3 3"/><path d="M12 2v14"/><path d="M8 18l4 4 4-4"/></svg> Réordonnez les blocs par glisser-déposer</div>
+        <div class="gx-seq" id="gx-ex7-seq"></div>
+        <div class="gx-actions">
+          <button class="gx-btn" onclick="GX.ex7.checkSeq()">Vérifier l'ordre</button>
+        </div>
+        <div class="gx-fb" id="gx-ex7-fb-seq"></div>
+
+        <div style="height:1px;background:var(--gray-bdr);margin:24px 0;"></div>
+
+        <p class="gx-instr"><b>Partie B — MCP.</b> Un agent doit <b>réserver une salle, vérifier un agenda et envoyer un e-mail récap</b>. Sélectionnez UNIQUEMENT les outils nécessaires.</p>
+        <div class="gx-pool" id="gx-ex7-tools"></div>
+        <div class="gx-actions">
+          <button class="gx-btn" onclick="GX.ex7.checkMcp()">Valider les connexions</button>
+          <button class="gx-btn gx-btn-ghost" onclick="GX.ex7.reset()">Recommencer</button>
+        </div>
+        <div class="gx-fb" id="gx-ex7-fb-mcp"></div>
+        <div class="gx-earned" id="gx-ex7-earned"><span class="ico">🏅</span><span class="txt"><b>Badge débloqué — Orchestrateur RAG &amp; MCP</b><br>+50 XP · Module 07 validé</span></div>
       </div>
     </div>
   </div>
@@ -954,6 +1358,28 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.2;}
         <div class="takeaway"><div class="tk-num">01</div><div class="tk-title">La chaîne crée la valeur</div><div class="tk-body">La donnée brute ne vaut rien seule. Sa valeur naît de la chaîne complète : collecte → stockage → traitement → analyse → action.</div></div>
         <div class="takeaway"><div class="tk-num">02</div><div class="tk-title">Qualité avant quantité</div><div class="tk-body">Garbage in = Garbage out. Un modèle parfait sur des données pourries donnera de mauvaises prédictions sans exception.</div></div>
         <div class="takeaway"><div class="tk-num">03</div><div class="tk-title">De l'analyse à l'action</div><div class="tk-body">L'IA agentique fait passer notre métier de l'analyse vers l'action autonome. Ce changement est structurel et irréversible.</div></div>
+      </div>
+    </div>
+    <!-- ============ EXERCISE · MODULE 08 · Consulting case ============ -->
+    <div class="gx-ex reveal" id="gx-ex8" data-gx-module="business">
+      <div class="gx-ex-head">
+        <div class="gx-ex-ico">💼</div>
+        <div class="gx-ex-titles">
+          <div class="gx-ex-eyebrow">Cas de mission · 3 min</div>
+          <div class="gx-ex-title">Mini-cas consulting : quelle approche recommandez-vous ?</div>
+        </div>
+        <div class="gx-ex-score" id="gx-ex8-score">0 / 1</div>
+      </div>
+      <div class="gx-ex-body">
+        <div class="callout" style="margin-bottom:18px;">
+          <div class="callout-label">Brief client</div>
+          <div class="callout-title">🛍 Retailer omnicanal — 8M de clients</div>
+          <p>« Nos conseillers en magasin perdent un temps fou à chercher l'historique d'achat, le programme de fidélité et les e-mails des clients, éparpillés dans 5 outils. On veut une <b>vue client unifiée et temps réel</b> pour personnaliser la relation. » Budget cadré, équipe data junior.</p>
+        </div>
+        <p class="gx-instr">Quelle architecture proposez-vous en priorité ?</p>
+        <div class="gx-opts" id="gx-ex8-opts"></div>
+        <div class="gx-fb" id="gx-ex8-fb"></div>
+        <div class="gx-earned" id="gx-ex8-earned"><span class="ico">🏆</span><span class="txt"><b>Badge débloqué — Consultant Tech-Aware</b><br>+50 XP · Parcours complété !</span></div>
       </div>
     </div>
   </div>
@@ -1120,5 +1546,638 @@ window.addEventListener('scroll',()=>{
 
 document.addEventListener('DOMContentLoaded',()=>renderQ(0));
 </script>
+
+<!-- ===================================================================
+     GAMIFICATION ENGINE  —  self-contained, vanilla JS, namespaced GX.
+     Does not touch the existing quiz / tabs / reveal logic above.
+     =================================================================== -->
+<script>
+const GX = (function(){
+  "use strict";
+
+  /* ---------- Global progress / XP / badges ---------- */
+  const MODULES = ['data','storage','api','etl','ai','agents','rag','business'];
+  const BADGE_ICON = {data:'📊',storage:'🏛',api:'📡',etl:'🧹',ai:'🧠',agents:'🛠',rag:'🔄',business:'💼'};
+  const XP_PER = 50;
+  const state = { done:{}, xp:0 };
+
+  function toast(msg, xp){
+    const t = document.getElementById('gx-toast');
+    t.innerHTML = msg + (xp ? ' <span class="xp">+'+xp+' XP</span>' : '');
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(()=>t.classList.remove('show'), 2600);
+  }
+
+  function renderHud(){
+    const count = Object.keys(state.done).length;
+    const pct = Math.round(count / MODULES.length * 100);
+    document.getElementById('gx-hud-xp').textContent = state.xp;
+    document.getElementById('gx-hud-pct').textContent = pct + '%';
+    const C = 2 * Math.PI * 17;
+    document.getElementById('gx-hud-arc').style.strokeDashoffset = (C * (1 - pct/100)).toFixed(1);
+    const wrap = document.getElementById('gx-hud-badges');
+    wrap.innerHTML = MODULES.map(m =>
+      `<span class="gx-hud-badge ${state.done[m]?'on':''}" title="${m}">${BADGE_ICON[m]}</span>`
+    ).join('');
+  }
+
+  /* Mark a module complete: award XP once, show inline badge + toast */
+  function complete(module, badgeMsg){
+    const earnedEl = document.getElementById('gx-ex'+moduleIndex(module)+'-earned');
+    if(earnedEl) earnedEl.classList.add('show');
+    if(state.done[module]) return;          // idempotent — no double XP
+    state.done[module] = true;
+    state.xp += XP_PER;
+    renderHud();
+    toast((badgeMsg||'Module validé') , XP_PER);
+  }
+  function moduleIndex(m){ return MODULES.indexOf(m)+1; }
+
+  /* ---------- Small DOM helpers ---------- */
+  function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+  function fb(id, kind, html){
+    const f=document.getElementById(id);
+    f.className='gx-fb show '+(kind||'');
+    f.innerHTML='<div class="gx-fb-label">'+(kind==='good'?'Bravo':kind==='bad'?'À revoir':'Explication')+'</div>'+html;
+  }
+  function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  /* ---------- Shared drag & drop utilities ---------- */
+  // Detects whether a drop target (zone) is under a touch point.
+  function zoneUnderPoint(root, x, y){
+    const els = document.elementsFromPoint(x, y) || [];
+    for(const e of els){
+      const z = e.closest && e.closest('.gx-zone, .gx-droppool');
+      if(z && root.contains(z)) return z;
+    }
+    return null;
+  }
+  // Adds touch-drag (long-press-free) to a chip: mirrors HTML5 dnd for mobile.
+  function addTouchDrag(chip, onDrop, root){
+    let ghost=null, dropping=false;
+    chip.addEventListener('touchstart',e=>{
+      // single-finger only; let multi-touch gestures (zoom) pass through
+      if(e.touches.length!==1) return;
+    },{passive:true});
+    chip.addEventListener('touchmove',e=>{
+      if(e.touches.length!==1) return;
+      const t=e.touches[0];
+      if(!ghost){
+        // begin drag once finger actually moves
+        dropping=true;
+        chip.classList.add('gx-dragging');
+        ghost=chip.cloneNode(true);
+        ghost.style.cssText='position:fixed;z-index:9999;pointer-events:none;opacity:.9;left:0;top:0;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.25);';
+        document.body.appendChild(ghost);
+      }
+      e.preventDefault(); // prevent scroll while dragging a chip
+      ghost.style.transform=`translate(${t.clientX-ghost.offsetWidth/2}px,${t.clientY-ghost.offsetHeight/2}px)`;
+      root.querySelectorAll('.gx-hover').forEach(z=>z.classList.remove('gx-hover'));
+      const z=zoneUnderPoint(root,t.clientX,t.clientY);
+      if(z) z.classList.add('gx-hover');
+    },{passive:false});
+    chip.addEventListener('touchend',e=>{
+      if(!dropping){ return; } // was a tap → let click handler fire
+      dropping=false;
+      chip.classList.remove('gx-dragging');
+      if(ghost){ ghost.remove(); ghost=null; }
+      const t=e.changedTouches[0];
+      const z=zoneUnderPoint(root,t.clientX,t.clientY);
+      root.querySelectorAll('.gx-hover').forEach(zz=>zz.classList.remove('gx-hover'));
+      if(z){ e.preventDefault(); onDrop(z); }
+    });
+  }
+  const GRIP='<span class="gx-grip">⠿</span>';
+
+  /* ===================================================================
+     Reusable "classify into zones" engine (used by Ex1 & Ex5)
+     =================================================================== */
+  function makeClassifier(cfg){
+    // cfg: {prefix, module, items:[{id,label,cat,exp}], badgeMsg}
+    const sel = {}; // itemId -> zone or null
+    let active = null;
+
+    function poolEl(){ return document.getElementById(cfg.prefix+'-pool'); }
+    function root(){ return document.getElementById('gx-ex'+moduleIndex(cfg.module)); }
+
+    function render(){
+      const r = root();
+      // helper: place an item into a zone (or back to pool when zone==='__pool__')
+      const place = (id, zone)=>{ sel[id] = (zone==='__pool__') ? null : zone; active=null; render(); refreshBtn(); };
+
+      // build a chip element with drag + click + (mobile) touch
+      function buildChip(it, placed){
+        const c = el(`<span class="gx-chip${placed?' gx-locked gx-placed-in':''}" draggable="true" data-id="${it.id}">${GRIP}<span>${it.label}</span>${placed?' <span class="gx-mini">✕</span>':''}</span>`);
+        // click-to-select (fallback, esp. touch)
+        c.onclick = (e)=>{ if(e.target.classList.contains('gx-mini')) return; if(placed){ place(it.id,'__pool__'); } else { toggle(it.id, c); } };
+        if(placed){ c.querySelector('.gx-mini').onclick=(e)=>{ e.stopPropagation(); place(it.id,'__pool__'); }; }
+        if(!placed && active===it.id) c.classList.add('gx-active');
+        // HTML5 drag
+        c.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain',it.id); e.dataTransfer.effectAllowed='move'; c.classList.add('gx-dragging'); active=null; });
+        c.addEventListener('dragend',()=>{ c.classList.remove('gx-dragging'); r.querySelectorAll('.gx-hover').forEach(z=>z.classList.remove('gx-hover')); });
+        // touch drag (mobile)
+        addTouchDrag(c, (zoneEl)=>{ place(it.id, zoneEl.dataset.cat || (zoneEl.classList.contains('gx-droppool')?'__pool__':null)); }, r);
+        return c;
+      }
+
+      // unplaced chips into pool
+      const pool = poolEl(); pool.innerHTML='';
+      cfg.items.forEach(it=>{ if(!sel[it.id]) pool.appendChild(buildChip(it,false)); });
+
+      // placed chips into zones
+      r.querySelectorAll('[data-zone]').forEach(z=>{
+        z.innerHTML='';
+        cfg.items.filter(it=>sel[it.id]===z.dataset.zone).forEach(it=>z.appendChild(buildChip(it,true)));
+      });
+
+      // make zones drop targets (HTML5) + keep click-to-place
+      r.querySelectorAll('.gx-zone').forEach(zone=>{
+        zone.onclick=()=>{ if(!active) return; place(active, zone.dataset.cat); };
+        zone.ondragover=(e)=>{ e.preventDefault(); e.dataTransfer.dropEffect='move'; zone.classList.add('gx-hover'); };
+        zone.ondragleave=()=>zone.classList.remove('gx-hover');
+        zone.ondrop=(e)=>{ e.preventDefault(); zone.classList.remove('gx-hover'); const id=e.dataTransfer.getData('text/plain'); if(id) place(id, zone.dataset.cat); };
+      });
+      // make the pool a drop target too (drag a placed chip back out)
+      pool.classList.add('gx-droppool');
+      pool.ondragover=(e)=>{ e.preventDefault(); pool.classList.add('gx-hover'); };
+      pool.ondragleave=()=>pool.classList.remove('gx-hover');
+      pool.ondrop=(e)=>{ e.preventDefault(); pool.classList.remove('gx-hover'); const id=e.dataTransfer.getData('text/plain'); if(id) place(id,'__pool__'); };
+    }
+    function toggle(id, chip){ active = (active===id)? null : id; render(); }
+    function refreshBtn(){
+      const all = cfg.items.every(it=>sel[it.id]);
+      document.getElementById(cfg.prefix+'-check').disabled = !all;
+    }
+    function check(){
+      let ok=0;
+      cfg.items.forEach(it=>{
+        const correct = sel[it.id]===it.cat;
+        if(correct) ok++;
+        // colour the placed chip
+        const z = root().querySelector(`[data-zone="${sel[it.id]}"] [data-id="${it.id}"]`);
+        if(z) z.classList.add(correct?'gx-ok':'gx-ko');
+      });
+      document.getElementById(cfg.prefix+'-score').textContent = ok+' / '+cfg.items.length;
+      const wrong = cfg.items.filter(it=>sel[it.id]!==it.cat);
+      if(ok===cfg.items.length){
+        fb(cfg.prefix+'-fb','good','<p>Sans faute ! '+cfg.allGood+'</p>');
+        complete(cfg.module, cfg.badgeMsg);
+      } else {
+        fb(cfg.prefix+'-fb','bad','<p>'+ok+'/'+cfg.items.length+' correct. Corrections :</p>'+
+          wrong.map(it=>'<p>• <b>'+it.label+'</b> → '+it.exp+'</p>').join(''));
+      }
+    }
+    function reset(){
+      cfg.items.forEach(it=>sel[it.id]=null); active=null;
+      render(); refreshBtn();
+      const f=document.getElementById(cfg.prefix+'-fb'); f.className='gx-fb';
+      document.getElementById(cfg.prefix+'-score').textContent='0 / '+cfg.items.length;
+    }
+    return { init(){ shuffleInit(); render(); }, check, reset, _render:render };
+    function shuffleInit(){ cfg.items = shuffle(cfg.items); cfg.items.forEach(it=>sel[it.id]=null); }
+  }
+
+  /* ===================================================================
+     EX1 — Data classification
+     =================================================================== */
+  const ex1 = makeClassifier({
+    prefix:'gx-ex1', module:'data',
+    badgeMsg:'🏅 Maître de la Donnée',
+    allGood:'Vous distinguez parfaitement les trois grandes familles de données.',
+    items:[
+      {id:'d1',label:'Table SQL de commandes',cat:'structured',exp:'lignes/colonnes à schéma fixe = structurée.'},
+      {id:'d2',label:'Photos de produits',cat:'unstructured',exp:'une image n\'a pas de schéma = non structurée.'},
+      {id:'d3',label:'Réponse JSON d\'une API',cat:'semi',exp:'JSON a une structure souple par balises = semi-structurée.'},
+      {id:'d4',label:'Avis client en texte libre',cat:'unstructured',exp:'du texte libre = non structurée.'},
+      {id:'d5',label:'Fichier Excel de ventes',cat:'structured',exp:'tableau à colonnes typées = structurée.'},
+      {id:'d6',label:'E-mail (entête + corps)',cat:'semi',exp:'champs structurés + corps libre = semi-structurée.'}
+    ]
+  });
+
+  /* ===================================================================
+     EX2 — Storage matching (need -> solution, via selects)
+     =================================================================== */
+  const ex2 = (function(){
+    const SOLUTIONS = ['Data Lake','Data Warehouse','CDP','SQL','NoSQL'];
+    const ROWS = [
+      {id:'s1',need:'Stocker des To de logs bruts & fichiers hétérogènes à bas coût',sol:'Data Lake',exp:'Le Data Lake ingère tout format en brut, idéal et économique pour le stockage massif non raffiné.'},
+      {id:'s2',need:'Croiser des années de ventes pour du reporting BI fiable',sol:'Data Warehouse',exp:'Le Data Warehouse est structuré et optimisé pour les requêtes analytiques.'},
+      {id:'s3',need:'Réconcilier toutes les interactions d\'un client en un profil unique activable',sol:'CDP',exp:'La CDP unifie les données clients first-party pour l\'activation marketing.'},
+      {id:'s4',need:'Gérer des transactions e-commerce avec relations strictes (commandes/clients)',sol:'SQL',exp:'Une base relationnelle (SQL) garantit l\'intégrité des relations et transactions.'},
+      {id:'s5',need:'Servir un catalogue produit flexible, à très haut trafic et schéma changeant',sol:'NoSQL',exp:'Le NoSQL offre flexibilité de schéma et scalabilité horizontale pour ces charges.'}
+    ];
+    let order = ROWS;
+    function init(){
+      order = shuffle(ROWS);
+      const wrap=document.getElementById('gx-ex2-rows'); wrap.innerHTML='';
+      order.forEach(r=>{
+        const opts = shuffle(SOLUTIONS).map(s=>`<option value="${s}">${s}</option>`).join('');
+        wrap.appendChild(el(`
+          <div style="display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);" data-row="${r.id}">
+            <div style="flex:1;font-size:12.5px;color:#cfd1ec;">${r.need}</div>
+            <select class="gx-select" data-need="${r.id}" onchange="GX.ex2.changed()">
+              <option value="">— choisir —</option>${opts}
+            </select>
+          </div>`));
+      });
+      changed(); clearFb();
+    }
+    function changed(){
+      const all = order.every(r=>document.querySelector(`[data-need="${r.id}"]`).value);
+      document.getElementById('gx-ex2-check').disabled=!all;
+    }
+    function check(){
+      let ok=0;
+      order.forEach(r=>{
+        const sb=document.querySelector(`[data-need="${r.id}"]`);
+        const correct = sb.value===r.sol;
+        if(correct) ok++;
+        sb.style.borderColor = correct?'var(--green)':'var(--red)';
+      });
+      document.getElementById('gx-ex2-score').textContent=ok+' / '+order.length;
+      if(ok===order.length){
+        fb('gx-ex2-fb','good','<p>Parfait — vous savez choisir la bonne brique selon le besoin métier.</p>');
+        complete('storage','🏅 Architecte Data');
+      } else {
+        fb('gx-ex2-fb','bad','<p>'+ok+'/'+order.length+' correct. Rappels :</p>'+
+          order.filter(r=>document.querySelector(`[data-need="${r.id}"]`).value!==r.sol)
+               .map(r=>'<p>• <b>'+r.sol+'</b> : '+r.exp+'</p>').join(''));
+      }
+    }
+    function clearFb(){ const f=document.getElementById('gx-ex2-fb'); f.className='gx-fb'; document.getElementById('gx-ex2-score').textContent='0 / '+ROWS.length; }
+    return { init, changed, check, reset:init };
+  })();
+
+  /* ===================================================================
+     EX3 — API simulator
+     =================================================================== */
+  const ex3 = (function(){
+    let method='GET', calls=0;
+    const EP = {
+      GET:[
+        {path:'/api/v1/clients?id=123', status:'200', code:'s200', body:{id:123,name:'Fnac Darty',segment:'Premium',revenue:4200000}},
+        {path:'/api/v1/orders?date=today', status:'200', code:'s200', body:{count:842,total_eur:128400,currency:'EUR'}},
+        {path:'/api/v1/products/999999', status:'400', code:'s400', body:{error:'not_found',message:'Produit inexistant'}}
+      ],
+      POST:[
+        {path:'/api/v1/clients', status:'201', code:'s201', payload:{name:'Nouveau Client',segment:'Standard'}, body:{id:5567,created:true}},
+        {path:'/api/v1/events', status:'201', code:'s201', payload:{type:'banner_click',user:123}, body:{event_id:'evt_91a2',stored:true}},
+        {path:'/api/v1/orders', status:'400', code:'s400', payload:{items:[]}, body:{error:'validation',message:'Panier vide'}}
+      ]
+    };
+    function setMethod(m){
+      method=m;
+      document.querySelectorAll('#gx-ex3-method button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+      render();
+    }
+    function render(){
+      const sel=document.getElementById('gx-ex3-endpoint');
+      sel.innerHTML = EP[method].map((e,i)=>`<option value="${i}">${e.path}</option>`).join('');
+      const e=EP[method][0];
+      togglePayload();
+    }
+    function togglePayload(){
+      const i=+document.getElementById('gx-ex3-endpoint').value||0;
+      const e=EP[method][i];
+      const wrap=document.getElementById('gx-ex3-payload-wrap');
+      if(method==='POST'){ wrap.style.display='flex'; document.getElementById('gx-ex3-payload').textContent=JSON.stringify(e.payload,null,2); }
+      else wrap.style.display='none';
+    }
+    function send(){
+      const i=+document.getElementById('gx-ex3-endpoint').value||0;
+      const e=EP[method][i];
+      togglePayload();
+      const respEl=document.getElementById('gx-ex3-resp');
+      respEl.innerHTML='<span style="color:#AEB4DC;">▸ '+method+' '+e.path+'</span>\n<span style="color:#AEB4DC;">⏳ requête en cours…</span>';
+      setTimeout(()=>{
+        respEl.innerHTML =
+          '<span style="color:#AEB4DC;">▸ '+method+' '+e.path+'</span>\n'+
+          'HTTP <span class="gx-status '+e.code+'">'+e.status+'</span>\n\n'+
+          syntax(JSON.stringify(e.body,null,2));
+        calls++;
+        document.getElementById('gx-ex3-score').textContent=calls+' appel'+(calls>1?'s':'');
+        const isGet=method==='GET', okStatus=e.status[0]!=='4';
+        fb('gx-ex3-fb', okStatus?'good':'bad',
+          okStatus
+            ? '<p><b>'+method+'</b> '+(isGet?'a <b>lu</b> une ressource sans la modifier (statut 2xx).':'a <b>créé</b> une ressource côté serveur — statut <b>201 Created</b>.')+'</p>'
+            : '<p>Statut <b>400</b> : la requête est mal formée ou la ressource n\'existe pas. Une API renvoie toujours un code HTTP qui dit si l\'appel a réussi.</p>');
+        if(calls>=3) complete('api','🏅 Connecteur d\'APIs');
+      }, 420);
+    }
+    function syntax(s){
+      return s.replace(/("(\\.|[^"])*")(\s*:)?/g,(m,p1,_,colon)=>
+        colon ? '<span style="color:#7DD3FC;">'+p1+'</span>'+colon : '<span style="color:#A7F3D0;">'+p1+'</span>')
+        .replace(/\b(\d+)\b/g,'<span style="color:#F59E0B;">$1</span>')
+        .replace(/\b(true|false)\b/g,'<span style="color:#00B2B2;">$1</span>');
+    }
+    function init(){ setMethod('GET'); }
+    return { init, setMethod, render:togglePayload, send };
+  })();
+
+  /* ===================================================================
+     EX4 — ETL ordered cleaning
+     =================================================================== */
+  const ex4 = (function(){
+    // 3 ordered steps: dedupe -> fill missing -> normalize dates
+    const STEPS = [
+      {id:'dedupe', label:'🗑 Supprimer les doublons', exp:'On commence par dédupliquer : inutile de traiter deux fois la même ligne.'},
+      {id:'fill',   label:'➕ Compléter les valeurs manquantes', exp:'Ensuite on impute les manquants (ici, ville par défaut / valeur connue).'},
+      {id:'dates',  label:'📅 Normaliser le format des dates', exp:'Enfin on uniformise les dates au format ISO (AAAA-MM-JJ).'}
+    ];
+    const ORDER=['dedupe','fill','dates'];
+    let step=0;
+    const data0=[
+      {id:1,name:'Fnac Darty',city:'Paris',date:'01/03/2024',flags:[]},
+      {id:2,name:'Decathlon',city:'',date:'2024-03-02',flags:['fill']},
+      {id:2,name:'Decathlon',city:'',date:'2024-03-02',flags:['dedupe','fill']},
+      {id:3,name:'Sephora',city:'Lyon',date:'March 5 2024',flags:['dates']}
+    ];
+    let data=clone(data0);
+    function clone(d){ return d.map(r=>({...r,flags:r.flags.slice()})); }
+    function table(){
+      const t=document.getElementById('gx-ex4-table');
+      t.innerHTML='<thead><tr><th>id</th><th>name</th><th>city</th><th>date</th></tr></thead><tbody>'+
+        data.map(r=>{
+          const bad=r.flags.length>0;
+          return `<tr class="${bad?'gx-bad':''}"><td>${r.id}</td><td>${r.name}</td>`+
+            `<td>${r.city||'<span class="gx-flag">∅ manquant</span>'}</td>`+
+            `<td>${/\d{4}-\d{2}-\d{2}/.test(r.date)?r.date:'<span class="gx-flag">'+r.date+'</span>'}</td></tr>`;
+        }).join('')+'</tbody>';
+    }
+    function actions(){
+      const pool=document.getElementById('gx-ex4-actions'); pool.innerHTML='';
+      shuffle(STEPS).forEach(s=>{
+        const c=el(`<span class="gx-chip" data-step="${s.id}">${s.label}</span>`);
+        c.onclick=()=>apply(s.id,c);
+        pool.appendChild(c);
+      });
+      document.getElementById('gx-ex4-step').textContent=step+1;
+    }
+    function apply(id,chip){
+      const expected=ORDER[step];
+      if(id!==expected){
+        chip.classList.add('gx-ko');
+        const s=STEPS.find(x=>x.id===expected);
+        fb('gx-ex4-fb','bad','<p>Pas encore : la bonne action à cette étape est <b>'+s.label.replace(/^[^ ]+ /,'')+'</b>. '+s.exp+'</p>');
+        setTimeout(()=>chip.classList.remove('gx-ko'),700);
+        return;
+      }
+      // perform transform
+      if(id==='dedupe') data=dedup(data);
+      if(id==='fill') data.forEach(r=>{ if(!r.city){r.city='Paris';} r.flags=r.flags.filter(f=>f!=='fill'); });
+      if(id==='dates') data.forEach(r=>{ if(r.date==='01/03/2024')r.date='2024-03-01'; if(r.date==='March 5 2024')r.date='2024-03-05'; r.flags=r.flags.filter(f=>f!=='dates'); });
+      step++;
+      table();
+      const s=STEPS.find(x=>x.id===id);
+      document.getElementById('gx-ex4-score').textContent=step+' / 3';
+      if(step>=3){
+        fb('gx-ex4-fb','good','<p>Dataset propre ! Doublons supprimés, manquants comblés, dates normalisées. C\'est exactement le « T » (Transform) d\'un pipeline ETL.</p>');
+        document.getElementById('gx-ex4-actions').innerHTML='<span style="font-size:12px;color:var(--green);font-weight:700;">✓ Pipeline terminé</span>';
+        complete('etl','🏅 Chef de la Data Quality');
+      } else {
+        fb('gx-ex4-fb','good','<p>✓ '+s.exp+'</p>');
+        actions();
+      }
+    }
+    function dedup(d){ const seen=new Set(); return d.filter(r=>{ const k=r.id+'|'+r.name; if(seen.has(k))return false; seen.add(k); r.flags=r.flags.filter(f=>f!=='dedupe'); return true; }); }
+    function init(){ step=0; data=clone(data0); table(); actions(); const f=document.getElementById('gx-ex4-fb'); f.className='gx-fb'; document.getElementById('gx-ex4-score').textContent='0 / 3'; }
+    return { init, reset:init };
+  })();
+
+  /* ===================================================================
+     EX5 — AI / LLM / Agent classification
+     =================================================================== */
+  const ex5 = makeClassifier({
+    prefix:'gx-ex5', module:'ai',
+    badgeMsg:'🏅 Cartographe de l\'IA',
+    allGood:'Vous ne confondez plus modèle, LLM et agent — un vrai atout en mission.',
+    items:[
+      {id:'a1',label:'Prédire le churn depuis un tableau client',cat:'model',exp:'prédiction sur données structurées = modèle ML classique.'},
+      {id:'a2',label:'Résumer un contrat de 40 pages',cat:'llm',exp:'compréhension/génération de langage = LLM.'},
+      {id:'a3',label:'Analyser des verbatims PUIS envoyer un rapport',cat:'agent',exp:'plusieurs étapes + action autonome via outils = agent.'},
+      {id:'a4',label:'Segmenter des clients (clustering)',cat:'model',exp:'apprentissage non supervisé sur données = modèle ML.'},
+      {id:'a5',label:'Répondre à une question en langage naturel',cat:'llm',exp:'génération conversationnelle = LLM.'},
+      {id:'a6',label:'Réserver un vol et confirmer par e-mail seul',cat:'agent',exp:'planifie et agit dans le monde réel = agent.'}
+    ]
+  });
+
+  /* ===================================================================
+     EX6 — Agent builder
+     =================================================================== */
+  const ex6 = (function(){
+    const SLOTS = [
+      {key:'objective', label:'1 · Objectif', opts:['Analyser les verbatims clients','Surveiller la concurrence','Générer un reporting hebdo']},
+      {key:'tools',     label:'2 · Outils',   opts:['CRM + Base verbatims','Web search + Scraper','SQL Warehouse + BI']},
+      {key:'memory',    label:'3 · Mémoire',  opts:['Court terme (session)','Long terme (vectorielle)','Aucune']},
+      {key:'action',    label:'4 · Action finale', opts:['Envoyer un e-mail à l\'équipe','Mettre à jour un dashboard','Créer un ticket Jira']}
+    ];
+    const pick={};
+    function init(){
+      const w=document.getElementById('gx-ex6-builder'); w.innerHTML='';
+      SLOTS.forEach(s=>{
+        const col=el(`<div class="gx-build-col"><div class="gx-build-label">${s.label}</div><div class="gx-pool" data-slot="${s.key}"></div></div>`);
+        s.opts.forEach(o=>{
+          const c=el(`<span class="gx-chip">${o}</span>`);
+          c.onclick=()=>{ pick[s.key]=o; col.querySelectorAll('.gx-chip').forEach(x=>x.classList.remove('gx-active')); c.classList.add('gx-active'); refresh(); };
+          col.querySelector('.gx-pool').appendChild(c);
+        });
+        w.appendChild(col);
+      });
+      document.getElementById('gx-ex6-wf').className='gx-workflow';
+      refresh();
+    }
+    function refresh(){ document.getElementById('gx-ex6-build').disabled = SLOTS.some(s=>!pick[s.key]); }
+    function build(){
+      const wf=document.getElementById('gx-ex6-wf');
+      wf.className='gx-workflow show';
+      wf.innerHTML=
+        '<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;">Workflow de votre agent</div>'+
+        '<div class="gx-wf-row">'+
+          node('🎯',pick.objective)+arrow()+
+          node('🧰',pick.tools)+arrow()+
+          node('💾',pick.memory)+arrow()+
+          node('⚡',pick.action)+
+        '</div>'+
+        '<p style="font-size:12px;color:#8B8ECA;margin-top:14px;line-height:1.6;">L\'agent reçoit son <b style="color:#fff;">objectif</b>, mobilise ses <b style="color:#fff;">outils</b>, s\'appuie sur sa <b style="color:#fff;">mémoire</b> pour le contexte, puis exécute son <b style="color:#fff;">action</b> de façon autonome. C\'est la boucle Perception → Décision → Action.</p>';
+      complete('agents','🏅 Bâtisseur d\'Agents');
+    }
+    function node(ic,txt){ return '<span class="gx-wf-node">'+ic+' '+txt+'</span>'; }
+    function arrow(){ return '<span class="gx-wf-arrow">→</span>'; }
+    return { init, build, reset:()=>{ Object.keys(pick).forEach(k=>delete pick[k]); init(); } };
+  })();
+
+  /* ===================================================================
+     EX7 — RAG sequencing (drag) + MCP tool selection
+     =================================================================== */
+  const ex7 = (function(){
+    const CORRECT=['question','retrieval','context','generation','response'];
+    const LABELS={question:'Question utilisateur',retrieval:'Recherche (Retrieval)',context:'Injection du contexte',generation:'Génération (LLM)',response:'Réponse sourcée'};
+    let order=[];
+    let dragId=null;
+
+    /* MCP tools: agent must book room, check calendar, send recap email */
+    const TOOLS=[
+      {id:'cal',label:'📅 Agenda',need:true},
+      {id:'room',label:'🚪 Réservation de salle',need:true},
+      {id:'mail',label:'✉️ E-mail',need:true},
+      {id:'pay',label:'💳 Paiement',need:false},
+      {id:'maps',label:'🗺 Cartographie',need:false},
+      {id:'img',label:'🖼 Génération d\'images',need:false}
+    ];
+    const mcpSel={};
+
+    function init(){
+      order=shuffle(CORRECT);
+      renderSeq();
+      const pool=document.getElementById('gx-ex7-tools'); pool.innerHTML='';
+      shuffle(TOOLS).forEach(t=>{
+        const c=el(`<span class="gx-chip" data-tool="${t.id}">${t.label}</span>`);
+        c.onclick=()=>{ mcpSel[t.id]=!mcpSel[t.id]; c.classList.toggle('gx-active',mcpSel[t.id]); };
+        pool.appendChild(c);
+      });
+      ['gx-ex7-fb-seq','gx-ex7-fb-mcp'].forEach(id=>{const f=document.getElementById(id);f.className='gx-fb';});
+    }
+    function renderSeq(){
+      const wrap=document.getElementById('gx-ex7-seq'); wrap.innerHTML='';
+      order.forEach((id,i)=>{
+        const item=el(`<div class="gx-seq-item" draggable="true" data-id="${id}">
+          <span class="gx-seq-num">${i+1}</span><span class="gx-seq-label">${LABELS[id]}</span><span class="gx-seq-grip">⠿</span></div>`);
+        // HTML5 drag
+        item.addEventListener('dragstart',e=>{dragId=id;e.dataTransfer.effectAllowed='move';item.classList.add('gx-dragging');});
+        item.addEventListener('dragend',()=>{dragId=null;item.classList.remove('gx-dragging');clearMarks();});
+        item.addEventListener('dragover',e=>{e.preventDefault();markDropSide(item,e.clientY);});
+        item.addEventListener('dragleave',()=>{item.classList.remove('gx-drop-before','gx-drop-after');});
+        item.addEventListener('drop',e=>{e.preventDefault();clearMarks();reorder(dragId,id, e.clientY<item.getBoundingClientRect().top+item.offsetHeight/2);});
+        // touch drag
+        addSeqTouch(item,id);
+        wrap.appendChild(item);
+      });
+    }
+    function markDropSide(item,y){
+      clearMarks();
+      const r=item.getBoundingClientRect();
+      item.classList.add(y < r.top+r.height/2 ? 'gx-drop-before' : 'gx-drop-after');
+    }
+    function clearMarks(){ document.querySelectorAll('#gx-ex7-seq .gx-seq-item').forEach(it=>it.classList.remove('gx-drop-before','gx-drop-after')); }
+    function addSeqTouch(item,id){
+      let ghost=null,dragging=false;
+      item.addEventListener('touchmove',e=>{
+        if(e.touches.length!==1)return;
+        const t=e.touches[0];
+        if(!ghost){ dragging=true; dragId=id; item.classList.add('gx-dragging');
+          ghost=item.cloneNode(true); ghost.style.cssText='position:fixed;z-index:9999;pointer-events:none;opacity:.9;left:0;top:0;width:'+item.offsetWidth+'px;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.25);'; document.body.appendChild(ghost);
+        }
+        e.preventDefault();
+        ghost.style.transform=`translate(${t.clientX-30}px,${t.clientY-ghost.offsetHeight/2}px)`;
+        const over=overSeqItem(t.clientX,t.clientY);
+        clearMarks(); if(over&&over!==item){ markDropSide(over,t.clientY); }
+      },{passive:false});
+      item.addEventListener('touchend',e=>{
+        if(!dragging)return; dragging=false; item.classList.remove('gx-dragging');
+        if(ghost){ghost.remove();ghost=null;}
+        const t=e.changedTouches[0]; const over=overSeqItem(t.clientX,t.clientY); clearMarks();
+        if(over&&over!==item){ const before=t.clientY<over.getBoundingClientRect().top+over.offsetHeight/2; reorder(dragId,over.dataset.id,before); }
+        dragId=null;
+      });
+    }
+    function overSeqItem(x,y){
+      const els=document.elementsFromPoint(x,y)||[];
+      for(const e of els){ const it=e.closest&&e.closest('#gx-ex7-seq .gx-seq-item'); if(it) return it; }
+      return null;
+    }
+    function reorder(from,to,before){
+      if(!from||from===to)return;
+      const a=order.filter(x=>x!==from);
+      let idx=a.indexOf(to);
+      if(before===false) idx+=1; // insert after
+      if(before===undefined){ /* legacy: insert at target index */ }
+      a.splice(idx,0,from);
+      order=a; renderSeq();
+    }
+    function checkSeq(){
+      const ok=order.every((id,i)=>id===CORRECT[i]);
+      document.querySelectorAll('#gx-ex7-seq .gx-seq-item').forEach((it,i)=>{
+        it.classList.remove('gx-ok','gx-ko');
+        it.classList.add(order[i]===CORRECT[i]?'gx-ok':'gx-ko');
+      });
+      if(ok){ fb('gx-ex7-fb-seq','good','<p>Exact : Question → Retrieval → Contexte → Génération → Réponse. Le LLM ne « devine » plus, il répond sur des documents récupérés.</p>'); maybeComplete(); }
+      else fb('gx-ex7-fb-seq','bad','<p>Pas encore. Le LLM ne peut générer qu\'<b>après</b> avoir récupéré (retrieval) puis reçu le contexte. Reclassez de la question vers la réponse.</p>');
+      seqDone=ok;
+    }
+    let seqDone=false, mcpDone=false;
+    function checkMcp(){
+      let ok=true;
+      TOOLS.forEach(t=>{ if(!!mcpSel[t.id]!==t.need) ok=false; });
+      document.querySelectorAll('#gx-ex7-tools .gx-chip').forEach(c=>{
+        const t=TOOLS.find(x=>x.id===c.dataset.tool);
+        c.classList.remove('gx-ok','gx-ko','gx-active');
+        const chosen=!!mcpSel[t.id];
+        if(chosen) c.classList.add(t.need?'gx-ok':'gx-ko');
+        else if(t.need) c.classList.add('gx-ko');
+      });
+      if(ok){ fb('gx-ex7-fb-mcp','good','<p>Parfait : on ne branche via MCP que les outils <b>utiles à la tâche</b> (agenda, salle, e-mail). Donner trop d\'outils augmente le risque et le coût.</p>'); mcpDone=true; maybeComplete(); }
+      else fb('gx-ex7-fb-mcp','bad','<p>Il faut exactement <b>Agenda + Réservation de salle + E-mail</b>. Le reste n\'est pas nécessaire — le principe MCP : connecter le strict utile.</p>');
+    }
+    function maybeComplete(){ if(seqDone&&mcpDone) complete('rag','🏅 Orchestrateur RAG & MCP'); }
+    return { init, checkSeq, checkMcp, reset:()=>{Object.keys(mcpSel).forEach(k=>delete mcpSel[k]);seqDone=false;mcpDone=false;init();} };
+  })();
+
+  /* ===================================================================
+     EX8 — Consulting case
+     =================================================================== */
+  const ex8 = (function(){
+    const OPTS=[
+      {id:'o1',correct:false,text:'<b>Tout reconstruire dans un Data Lake</b> et laisser les conseillers requêter le brut.',
+        fb:'Risque : un Data Lake stocke du brut, non activable en temps réel par des non-tech. Trop lourd pour une équipe junior.'},
+      {id:'o2',correct:true,text:'<b>Déployer une CDP</b> pour unifier les profils, alimentée par les 5 sources, exposée aux conseillers.',
+        fb:'Bon réflexe ✓ La CDP est faite pour réconcilier les données clients first-party en profils unifiés et activables en temps réel — exactement le besoin.'},
+      {id:'o3',correct:false,text:'<b>Entraîner un LLM maison</b> sur les données clients pour qu\'il réponde aux conseillers.',
+        fb:'Sur-ingénierie : entraîner un LLM est coûteux, risqué (RGPD) et hors budget. Le besoin est d\'unifier la donnée, pas de générer du texte.'}
+    ];
+    let picked=null, shown=false;
+    function init(){
+      const w=document.getElementById('gx-ex8-opts'); w.innerHTML='';
+      shuffle(OPTS).forEach((o,i)=>{
+        const opt=el(`<div class="gx-opt" data-id="${o.id}"><div class="gx-opt-radio">${String.fromCharCode(65+i)}</div><div class="gx-opt-text">${o.text}</div></div>`);
+        opt.onclick=()=>choose(o.id,opt);
+        w.appendChild(opt);
+      });
+      const f=document.getElementById('gx-ex8-fb'); f.className='gx-fb';
+      document.getElementById('gx-ex8-score').textContent='0 / 1';
+      shown=false;
+    }
+    function choose(id,node){
+      if(shown)return; picked=id; shown=true;
+      const o=OPTS.find(x=>x.id===id);
+      document.querySelectorAll('#gx-ex8-opts .gx-opt').forEach(el2=>{
+        el2.classList.add('gx-locked');
+        const oo=OPTS.find(x=>x.id===el2.dataset.id);
+        if(oo.correct) el2.classList.add('gx-ok');
+        else if(el2.dataset.id===id) el2.classList.add('gx-ko');
+      });
+      document.getElementById('gx-ex8-score').textContent=(o.correct?'1':'0')+' / 1';
+      fb('gx-ex8-fb', o.correct?'good':'bad',
+        '<p><b>Votre choix :</b> '+o.fb+'</p>'+
+        '<p><b>Recommandation consultant :</b> cadrer le besoin (vue 360 temps réel), choisir une CDP, sécuriser la conformité RGPD, et prévoir un accompagnement vu la maturité junior de l\'équipe.</p>'+
+        '<p><b>Risques à surveiller :</b> qualité des données sources (Garbage In/Out), gouvernance du consentement, et adoption par les conseillers.</p>');
+      complete('business','🏆 Consultant Tech-Aware');
+    }
+    return { init, reset:init };
+  })();
+
+  /* ---------- Boot ---------- */
+  function init(){
+    renderHud();
+    ex1.init(); ex2.init(); ex3.init(); ex4.init();
+    ex5.init(); ex6.init(); ex7.init(); ex8.init();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+
+  return { ex1, ex2, ex3, ex4, ex5, ex6, ex7, ex8 };
+})();
+</script>
+
 </body>
 </html>
